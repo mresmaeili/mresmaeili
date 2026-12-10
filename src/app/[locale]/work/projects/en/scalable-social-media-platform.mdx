@@ -1,0 +1,40 @@
+---
+title: "Scalable Social Media Platform (MERN Stack — M.Sc. Project)"
+publishedAt: "2026-02-01"
+summary: "High-concurrency Node.js backend using Worker Threads and Redis caching to resolve event-loop contention, cut read latency by 71%, and increase mixed-workload throughput by 10x."
+images:
+  - "/images/projects/project-01/cover1.jpg"
+
+team:
+  - name: "Mostafa Esmaeili"
+    role: "Forward Deployed & Full-Stack Software Engineer"
+    avatar: "/images/avatar.webp"
+    linkedIn: "https://www.linkedin.com/in/lvlresmaeili"
+---
+
+{/* TODO: Replace this temporary project screenshot with the final Scalable Social Media Platform image. */}
+
+## Overview
+
+Designed and implemented a scalable social media platform using the MERN stack, with an emphasis on backend concurrency, cache efficiency, and sustained performance under mixed read and write workloads.
+
+## Key Features
+
+- **Worker Thread Processing**: Moved CPU-intensive operations away from the Node.js event loop to prevent blocking and preserve API responsiveness.
+- **Redis Read Caching**: Added Redis-backed caching for frequent reads, reducing database pressure and read latency.
+- **MERN Application Architecture**: Combined React, Node.js, Express, and MongoDB for an end-to-end social content platform.
+
+## Technologies Used
+
+- **Node.js and Express**: API services and concurrent request handling.
+- **Worker Threads**: Isolated CPU-bound processing from request handling.
+- **Redis**: High-speed caching and lower database read latency.
+- **React and MongoDB**: Interactive frontend and persistent application data.
+
+## Challenges and Learnings
+
+The platform initially faced event-loop contention under concurrent workloads. Profiling exposed CPU-bound work as the bottleneck, leading to Worker Thread isolation and Redis cache tuning. The resulting architecture cut read latency by **71%** and increased mixed-workload throughput by **10x**.
+
+## Outcome
+
+The project delivered a more resilient MERN platform that maintains lower latency and higher throughput as concurrent demand increases.

@@ -8,9 +8,9 @@ const createI18nContent = (t) => {
       return `${this.firstName} ${this.lastName}`;
     },
     role: t("person.role"),
-    avatar: "/images/avatar.jpg",
+    avatar: "/images/avatar.webp",
     location: "Turkiye/Istanbul",
-    languages: ["English", "Turkish", "Persian"],
+    languages: ["Persian", "English", "Turkish", "German"],
   };
 
   const newsletter = {
@@ -48,8 +48,19 @@ const createI18nContent = (t) => {
     label: t("home.label"),
     title: t("home.title", { name: person.name }),
     description: t("home.description", { role: person.role }),
-    headline: <>{t("home.headline")}</>,
-    subline: <>{t("home.subline")}</>,
+    headline: <>Forward Deployed &amp; Full-Stack Software Engineer</>,
+    subline: (
+      <>
+        Forward Deployed &amp; Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js &amp; MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows.
+        <br />
+        <br />
+        <InlineCode>Next.js</InlineCode> <InlineCode>React</InlineCode>
+        <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode> <InlineCode>MongoDB</InlineCode>
+        <InlineCode>Redis</InlineCode> <InlineCode>Docker</InlineCode>
+        <InlineCode>Headless CMS</InlineCode> <InlineCode>PHP</InlineCode>
+        <InlineCode>AI-Native Workflows</InlineCode>
+      </>
+    ),
   };
 
   const about = {
@@ -81,27 +92,27 @@ const createI18nContent = (t) => {
       title: t("about.work.title"),
       experiences: [
         {
-          company: "FLY",
-          timeframe: t("about.work.experiences.FLY.timeframe"),
-          role: t("about.work.experiences.FLY.role"),
-          achievements: t("about.work.experiences.FLY.achievements").split(";"),
-          images: [
-            // optional: leave the array empty if you don't want to display images
-            {
-              src: "/images/projects/project-01/cover-01.jpg",
-              alt: "Once UI Project",
-              width: 16,
-              height: 9,
-            },
+          company: "Independent (Freelance)",
+          timeframe: "Jul 2023 – Present",
+          role: "Forward Deployed Full-Stack Engineer",
+          achievements: [
+            <>Owned the full delivery lifecycle—from requirements discovery and architecture planning to production deployment and post-launch maintenance—for international corporate and e-commerce clients.</>,
+            <>Architected legacy-to-modern migrations from monolithic and static sites to decoupled Next.js, Tailwind CSS, and Headless CMS stacks, reducing average page load times by 40% while preserving client editorial workflows.</>,
+            <>Built and deployed stateful Node.js, Telegraf, and MongoDB Telegram e-commerce and service automation systems featuring user wallets, referral workflows, and in-chat admin panels, automated with Docker and GitHub Actions on Oracle Cloud.</>,
+            <>Evaluated complex full-stack software engineering workflows, code diffs, and AI agent outputs for international AI training platforms, establishing strict architectural quality and correctness rubrics.</>,
           ],
+          images: [],
         },
         {
-          company: "Creativ3",
-          timeframe: t("about.work.experiences.Creativ3.timeframe"),
-          role: t("about.work.experiences.Creativ3.role"),
-          achievements: t("about.work.experiences.Creativ3.achievements").split(
-            ";"
-          ),
+          company: "LARSA LLC",
+          timeframe: "Jan 2020 – Jun 2023",
+          role: "Web Developer",
+          achievements: [
+            <>Built modular, scalable web applications using React, Next.js, and Tailwind CSS connected to headless CMS platforms for dynamic, client-editable content.</>,
+            <>Improved Core Web Vitals by 25%+ through strategic lazy loading, caching, and structured metadata, strengthening technical SEO and organic visibility.</>,
+            <>Engineered custom WordPress themes (CPT/ACF), PHP/JavaScript extensions, and third-party API integrations, while extending and maintaining legacy PrestaShop, OpenCart, and Drupal platforms.</>,
+            <>Collaborated in cross-functional Agile teams (Jira/GitLab), standardizing local environments with Docker and directing full-cycle site migrations and deployments via Plesk, cPanel, and WP Engine.</>,
+          ],
           images: [],
         },
       ],
@@ -111,20 +122,12 @@ const createI18nContent = (t) => {
       title: "Studies",
       institutions: [
         {
-          name: "University of Istanbul",
-          description: (
-            <>
-              {t(
-                `about.studies.institutions.University of Istanbul.description`
-              )}
-            </>
-          ),
+          name: "M.Sc. Computer Engineering",
+          description: <>Beykoz University, Istanbul, Turkey, 2023 – 2026<br />Relevant Coursework: Machine Learning, Neural Networks, Speech and Language Processing.</>,
         },
         {
-          name: "Build the Future",
-          description: (
-            <>{t("about.studies.institutions.Build the Future.description")}</>
-          ),
+          name: "B.Sc. Information Technology Engineering",
+          description: <>Payame Noor University, Iran, 2009 – 2013</>,
         },
       ],
     },
@@ -133,34 +136,29 @@ const createI18nContent = (t) => {
       title: t("about.technical.title"),
       skills: [
         {
-          title: "Figma",
-          description: <>{t("about.technical.skills.Figma.description")}</>,
-          images: [
-            {
-              src: "/images/projects/project-01/cover-02.jpg",
-              alt: "Project image",
-              width: 16,
-              height: 9,
-            },
-            {
-              src: "/images/projects/project-01/cover-03.jpg",
-              alt: "Project image",
-              width: 16,
-              height: 9,
-            },
-          ],
+          title: "Frontend",
+          description: <>JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, HTML5, CSS3, i18next, Figma-to-Code implementation.</>,
+          images: [],
         },
         {
-          title: "Next.js",
-          description: <>{t("about.technical.skills.Nextjs.description")}</>, // "." not accepted in next-intl namespace
-          images: [
-            {
-              src: "/images/projects/project-01/cover-04.jpg",
-              alt: "Project image",
-              width: 16,
-              height: 9,
-            },
-          ],
+          title: "Backend &amp; Automation",
+          description: <>Node.js, Express, MongoDB (Mongoose), Redis, MySQL, PHP, REST APIs, OAuth, JWT, Telegraf.</>,
+          images: [],
+        },
+        {
+          title: "AI-Native Engineering &amp; Evaluation",
+          description: <>Claude Code, Cursor, GitHub Copilot, CLI Coding Agents, LLM Prompt &amp; Code Rubric Evaluation.</>,
+          images: [],
+        },
+        {
+          title: "Cloud, DevOps &amp; Tooling",
+          description: <>Docker, GitHub Actions (CI/CD), Oracle Cloud (OCI), Vercel, Git, GitLab, Webpack, NPM, Plesk, cPanel, WP Engine.</>,
+          images: [],
+        },
+        {
+          title: "Web Architecture &amp; Performance",
+          description: <>Headless CMS Integrations, Core Web Vitals Optimization, Technical SEO, Schema Markup, Google Tag Manager &amp; Analytics, WordPress (CPT/ACF, WooCommerce).</>,
+          images: [],
         },
       ],
     },

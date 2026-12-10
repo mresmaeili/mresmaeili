@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 // import { person, social } from '@/app/resources'
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2026;
 
   const t = useTranslations();
   const { person, social } = renderContent(t);

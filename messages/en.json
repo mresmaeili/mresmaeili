@@ -1,6 +1,6 @@
 {
   "person": {
-    "role": "Web & Frontend Developer"
+    "role": "Forward Deployed & Full-Stack Software Engineer"
   },
   "newsletter": {
     "title": "Subscribe to {firstName}'s Newsletter",
@@ -11,8 +11,8 @@
     "label": "Home",
     "title": "{name}'s Portfolio",
     "description": "Portfolio website showcasing my work as a {role}",
-    "headline": "Web & Frontend Developer",
-    "subline": "I'm Mostafa, a Web & Frontend Developer, where I craft intuitive user experiences."
+    "headline": "Forward Deployed & Full-Stack Software Engineer",
+    "subline": "Forward Deployed & Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js & MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows."
   },
   "about": {
     "label": "About",
@@ -20,31 +20,31 @@
     "description": "Meet {name}, {role} from {location}",
     "intro": {
       "title": "Introduction",
-      "description": "Mostafa is a Istanbul-based Web & Frontend Developer with a passion for transforming complex challenges into simple, elegant design solutions. Her work spans digital interfaces, interactive experiences, and the convergence of design and technology."
+      "description": "Forward Deployed & Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering, partnering directly with teams and clients to turn ambiguous business needs into fast, production-ready web platforms and automated systems. Specialized in Next.js, Node.js, MongoDB, Headless CMS architectures, and containerized CI/CD deployments, combining AI-native engineering workflows (Claude Code, Cursor, GitHub Copilot) with rigorous code review and hands-on AI software engineering evaluation."
     },
     "work": {
       "title": "Work Experience",
       "experiences": {
-        "LARSA LLC": {
-          "timeframe": "2020 - 2024",
-          "role": "Senior Web & Frontend Developer",
-          "achievements": "Developed and maintained responsive, high-performance web applications using React, Next.js, Tailwind CSS, and Bootstrap. Led projects for dynamic websites and e-commerce platforms on CMS platforms like WordPress (ACF, WooCommerce), PrestaShop, and Drupal, with integrated APIs and."
+        "Independent (Freelance)": {
+          "timeframe": "Jul 2023 – Present",
+          "role": "Forward Deployed Full-Stack Engineer",
+          "achievements": "Owned the full delivery lifecycle—from requirements discovery and architecture planning to production deployment and post-launch maintenance—for international corporate and e-commerce clients.;Architected legacy-to-modern migrations from monolithic and static sites to decoupled Next.js, Tailwind CSS, and Headless CMS stacks, reducing average page load times by 40% while preserving client editorial workflows.;Built and deployed stateful Node.js, Telegraf, and MongoDB Telegram e-commerce and service automation systems featuring user wallets, referral workflows, and in-chat admin panels, automated with Docker and GitHub Actions on Oracle Cloud.;Evaluated complex full-stack software engineering workflows, code diffs, and AI agent outputs for international AI training platforms, establishing strict architectural quality and correctness rubrics."
         },
-        "Creativ3": {
-          "timeframe": "2018 - 2020",
+        "LARSA LLC": {
+          "timeframe": "Jan 2020 – Jun 2023",
           "role": "Web Developer",
-          "achievements": "Specializing in WordPress development, delivered customized websites for various clients, enhancing their online presence and performance. Develop dynamic content themes using ACF, customized plugins, and optimized websites for better speed and SEO performance."
+          "achievements": "Built modular, scalable web applications using React, Next.js, and Tailwind CSS connected to headless CMS platforms for dynamic, client-editable content.;Improved Core Web Vitals by 25%+ through strategic lazy loading, caching, and structured metadata, strengthening technical SEO and organic visibility.;Engineered custom WordPress themes (CPT/ACF), PHP/JavaScript extensions, and third-party API integrations, while extending and maintaining legacy PrestaShop, OpenCart, and Drupal platforms.;Collaborated in cross-functional Agile teams (Jira/GitLab), standardizing local environments with Docker and directing full-cycle site migrations and deployments via Plesk, cPanel, and WP Engine."
         }
       }
     },
     "studies": {
       "title": "Studies",
       "institutions": {
-        "University of Beykoz Istanbul": {
-          "description": "MS Computer Engineering"
+        "M.Sc. Computer Engineering": {
+          "description": "Beykoz University, Istanbul, Turkey, 2023 – 2026. Relevant Coursework: Machine Learning, Neural Networks, Speech and Language Processing."
         },
-        " Payame Noor University": {
-          "description": "BS Information Technology Engineering"
+        "B.Sc. Information Technology Engineering": {
+          "description": "Payame Noor University, Iran, 2009 – 2013"
         }
       }
     },
@@ -52,31 +52,19 @@
       "title": "Technical Skills",
       "skills": {
         "Frontend": {
-          "description": "Proficient in HTML, CSS, Bootstrap, Tailwind CSS, and JavaScript for building responsive and interactive user interfaces."
+          "description": "JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, HTML5, CSS3, i18next, Figma-to-Code implementation."
         },
-        "APIs": {
-          "description": "Experienced in Microservice API Integration using tools and libraries like Postman, Axios, Isomorphic-fetch, SendGrid, and Stripe."
+        "Backend & Automation": {
+          "description": "Node.js, Express, MongoDB (Mongoose), Redis, MySQL, PHP, REST APIs, OAuth, JWT, Telegraf."
         },
-        "Libraries": {
-          "description": "Skilled with modern libraries and frameworks, including React, Next.js, Redux, i18n, jQuery, Swiper, and GSAP for advanced functionality and animations."
+        "AI-Native Engineering & Evaluation": {
+          "description": "Claude Code, Cursor, GitHub Copilot, CLI Coding Agents, LLM Prompt & Code Rubric Evaluation."
         },
-        "CMS & Platforms": {
-          "description": "Experienced with WordPress (Theme Development, ACF, WooCommerce), PrestaShop, and Drupal for dynamic content management and e-commerce solutions."
+        "Cloud, DevOps & Tooling": {
+          "description": "Docker, GitHub Actions (CI/CD), Oracle Cloud (OCI), Vercel, Git, GitLab, Webpack, NPM, Plesk, cPanel, WP Engine."
         },
-        "Backend & Database": {
-          "description": "Knowledgeable in PHP, phpMyAdmin, Express, and MongoDB for server-side programming and database management."
-        },
-        "Version Control": {
-          "description": "Experienced with Git and GitLab for version control and collaborative development workflows."
-        },
-        "Design Tools": {
-          "description": "Proficient with Figma, Adobe XD, and Illustrator for design prototyping and UI/UX design."
-        },
-        "Project Management & Collaboration": {
-          "description": "Familiar with Jira and Trello for project management and team collaboration."
-        },
-        "Hosting & Deployment": {
-          "description": "Experienced in using Docker, cPanel, Plesk, and FTP for web hosting and deployment."
+        "Web Architecture & Performance": {
+          "description": "Headless CMS Integrations, Core Web Vitals Optimization, Technical SEO, Schema Markup, Google Tag Manager & Analytics, WordPress (CPT/ACF, WooCommerce)."
         }
       }
     }

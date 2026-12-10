@@ -6,10 +6,10 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "Web & Frontend Developer",
-  avatar: "/images/avatar.jpg",
+  role: "Forward Deployed & Full-Stack Software Engineer",
+  avatar: "/images/avatar.webp",
   location: "Europe/Istanbul", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Turkish", "Persian"], // optional: Leave the array empty if you don't want to display languages
+  languages: ["Persian", "English", "Turkish", "German"], // optional: Leave the array empty if you don't want to display languages
 };
 
 const newsletter = {
@@ -52,23 +52,17 @@ const home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Web and Frontend Developer</>,
+  headline: <>Forward Deployed &amp; Full-Stack Software Engineer</>,
   subline: (
     <>
-      <br /> Experienced web and frontend developer with expertise in:
-      <br />
-      <InlineCode>HTML</InlineCode> <InlineCode>CSS</InlineCode>
-      <InlineCode>JavaScript</InlineCode> <InlineCode>React</InlineCode>
-      <InlineCode>Next.js</InlineCode>
-      <InlineCode>WordPress</InlineCode>
-      <InlineCode>PHP</InlineCode>
+      Forward Deployed &amp; Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js &amp; MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows.
       <br />
       <br />
-      Proficient in Git for version control and skilled in building dynamic,
-      responsive websites, integrating APIs, and optimizing for SEO. Adept at
-      delivering high-quality, scalable solutions in collaborative, fast-paced
-      environments, with a strong focus on performance, user experience, and
-      best coding practices.
+      <InlineCode>Next.js</InlineCode> <InlineCode>React</InlineCode>
+      <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode> <InlineCode>MongoDB</InlineCode>
+      <InlineCode>Redis</InlineCode> <InlineCode>Docker</InlineCode>
+      <InlineCode>Headless CMS</InlineCode> <InlineCode>PHP</InlineCode>
+      <InlineCode>AI-Native Workflows</InlineCode>
     </>
   ),
 };
@@ -93,13 +87,7 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        Experienced web and frontend developer with expertise in HTML, CSS,
-        JavaScript (ES6+), PHP, React, Next.js, and WordPress. Proficient in Git
-        for version control and skilled in building dynamic, responsive
-        websites, integrating APIs, and optimizing for SEO. Adept at delivering
-        high-quality, scalable solutions in collaborative, fast-paced
-        environments, with a strong focus on performance, user experience, and
-        best coding practices.
+        Forward Deployed &amp; Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering, partnering directly with teams and clients to turn ambiguous business needs into fast, production-ready web platforms and automated systems. Specialized in Next.js, Node.js, MongoDB, Headless CMS architectures, and containerized CI/CD deployments, combining AI-native engineering workflows (Claude Code, Cursor, GitHub Copilot) with rigorous code review and hands-on AI software engineering evaluation.
       </>
     ),
   },
@@ -108,63 +96,44 @@ const about = {
     title: "Work Experience",
     experiences: [
       {
-        company: "LARSA LLC",
-        timeframe: "2020 - 2024",
-        role: "Web and Frontend Developer",
+        company: "Independent (Freelance)",
+        timeframe: "Jul 2023 – Present",
+        role: "Forward Deployed Full-Stack Engineer",
         achievements: [
           <>
-            Developed and maintained responsive, high-performance web
-            applications using React, Next.js, Tailwind CSS, and Bootstrap,
-            enhancing user experience and platform functionality.
+            Owned the full delivery lifecycle—from requirements discovery and architecture planning to production deployment and post-launch maintenance—for international corporate and e-commerce clients.
           </>,
           <>
-            Led projects for dynamic websites and e-commerce platforms on CMS
-            platforms including WordPress (ACF, WooCommerce), PrestaShop, and
-            Drupal, integrating APIs and advanced features.
+            Architected legacy-to-modern migrations from monolithic and static sites to decoupled Next.js, Tailwind CSS, and Headless CMS stacks, reducing average page load times by 40% while preserving client editorial workflows.
           </>,
           <>
-            Collaborated within Agile teams using Jira and Git to ensure timely,
-            high-quality delivery and managed deployments with Docker, cPanel,
-            and Plesk for smooth project launches.
+            Built and deployed stateful Node.js, Telegraf, and MongoDB Telegram e-commerce and service automation systems featuring user wallets, referral workflows, and in-chat admin panels, automated with Docker and GitHub Actions on Oracle Cloud.
+          </>,
+          <>
+            Evaluated complex full-stack software engineering workflows, code diffs, and AI agent outputs for international AI training platforms, establishing strict architectural quality and correctness rubrics.
           </>,
         ],
-        images: [
-          // {
-          //   src: "/images/projects/larsa/cover-01.jpg",
-          //   alt: "LARSA Project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        images: [],
       },
       {
-        company: "Freelance",
-        timeframe: "2018 - 2020",
+        company: "LARSA LLC",
+        timeframe: "Jan 2020 – Jun 2023",
         role: "Web Developer",
         achievements: [
           <>
-            Delivered customized WordPress websites for various clients,
-            enhancing their online presence and performance with tailored
-            themes, ACF, and optimized plugins.
+            Built modular, scalable web applications using React, Next.js, and Tailwind CSS connected to headless CMS platforms for dynamic, client-editable content.
           </>,
           <>
-            Improved user experience by applying responsive design principles
-            and ensuring cross-browser compatibility, leading to higher client
-            satisfaction.
+            Improved Core Web Vitals by 25%+ through strategic lazy loading, caching, and structured metadata, strengthening technical SEO and organic visibility.
           </>,
           <>
-            Optimized websites for speed and SEO performance, increasing client
-            website traffic and engagement.
+            Engineered custom WordPress themes (CPT/ACF), PHP/JavaScript extensions, and third-party API integrations, while extending and maintaining legacy PrestaShop, OpenCart, and Drupal platforms.
+          </>,
+          <>
+            Collaborated in cross-functional Agile teams (Jira/GitLab), standardizing local environments with Docker and directing full-cycle site migrations and deployments via Plesk, cPanel, and WP Engine.
           </>,
         ],
-        images: [
-          // {
-          //   src: "/images/projects/freelance/cover-01.jpg",
-          //   alt: "Freelance Project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        images: [],
       },
     ],
   },
@@ -174,16 +143,12 @@ const about = {
     title: "Studies",
     institutions: [
       {
-        name: "MS Computer Engineering",
-        description: <>Beykoz University, Istanbul, Turkey</>,
+        name: "M.Sc. Computer Engineering",
+        description: <>Beykoz University, Istanbul, Turkey, 2023 – 2026<br />Relevant Coursework: Machine Learning, Neural Networks, Speech and Language Processing.</>,
       },
       {
-        name: "BS Information Technology Engineering",
-        description: <>Payame Noor University</>,
-      },
-      {
-        name: "Mathematics and Physics",
-        description: <>Daneshgah High school</>,
+        name: "B.Sc. Information Technology Engineering",
+        description: <>Payame Noor University, Iran, 2009 – 2013</>,
       },
     ],
   },
@@ -192,176 +157,29 @@ const about = {
     title: "Technical skills",
     skills: [
       {
-        title: "Frontend Development",
-        description: (
-          <>
-            Proficient in HTML, CSS, Bootstrap, Tailwind CSS, and JavaScript for
-            creating responsive, user-friendly interfaces.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/frontend/cover-01.jpg",
-          //   alt: "Frontend project",
-          //   width: 16,
-          //   height: 9,
-          // },
-          // {
-          //   src: "/images/projects/frontend/cover-02.jpg",
-          //   alt: "Frontend project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        title: "Frontend",
+        description: <>JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, HTML5, CSS3, i18next, Figma-to-Code implementation.</>,
+        images: [],
       },
       {
-        title: "API Integration",
-        description: (
-          <>
-            Experienced in integrating APIs using Postman, Axios, and
-            Isomorphic-fetch, along with services like SendGrid and Stripe.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/api/cover-01.jpg",
-          //   alt: "API Integration project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        title: "Backend &amp; Automation",
+        description: <>Node.js, Express, MongoDB (Mongoose), Redis, MySQL, PHP, REST APIs, OAuth, JWT, Telegraf.</>,
+        images: [],
       },
       {
-        title: "JavaScript Libraries & Frameworks",
-        description: (
-          <>
-            Skilled with React, Next.js, Redux, i18n, jQuery, Swiper, and GSAP
-            for advanced front-end functionality and animations.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/libraries/cover-01.jpg",
-          //   alt: "JavaScript Libraries project",
-          //   width: 16,
-          //   height: 9,
-          // },
-          // {
-          //   src: "/images/projects/libraries/cover-02.jpg",
-          //   alt: "JavaScript Libraries project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        title: "AI-Native Engineering &amp; Evaluation",
+        description: <>Claude Code, Cursor, GitHub Copilot, CLI Coding Agents, LLM Prompt &amp; Code Rubric Evaluation.</>,
+        images: [],
       },
       {
-        title: "CMS & E-commerce Platforms",
-        description: (
-          <>
-            Experienced with WordPress (Theme Development, ACF, WooCommerce),
-            PrestaShop, and Drupal for managing content and e-commerce
-            solutions.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/cms/cover-01.jpg",
-          //   alt: "CMS project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        title: "Cloud, DevOps &amp; Tooling",
+        description: <>Docker, GitHub Actions (CI/CD), Oracle Cloud (OCI), Vercel, Git, GitLab, Webpack, NPM, Plesk, cPanel, WP Engine.</>,
+        images: [],
       },
       {
-        title: "Backend & Database",
-        description: (
-          <>
-            Knowledgeable in PHP, phpMyAdmin, Express, and MongoDB for backend
-            development and database management.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/backend/cover-01.jpg",
-          //   alt: "Backend project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
-      },
-      {
-        title: "Version Control",
-        description: (
-          <>
-            Experienced in using Git and GitLab for version control and
-            collaborative project workflows.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/version-control/cover-01.jpg",
-          //   alt: "Version Control project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
-      },
-      {
-        title: "Design Tools",
-        description: (
-          <>
-            Proficient in Figma, Adobe XD, and Illustrator for prototyping,
-            design, and UI/UX planning.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/design-tools/cover-01.jpg",
-          //   alt: "Design Tools project",
-          //   width: 16,
-          //   height: 9,
-          // },
-          // {
-          //   src: "/images/projects/design-tools/cover-02.jpg",
-          //   alt: "Design Tools project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
-      },
-      {
-        title: "Project Management & Collaboration",
-        description: (
-          <>
-            Skilled in using Jira and Trello for project management and team
-            collaboration.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/project-management/cover-01.jpg",
-          //   alt: "Project Management project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
-      },
-      {
-        title: "Hosting & Deployment",
-        description: (
-          <>
-            Experienced in Docker, cPanel, Plesk, and FTP for web hosting,
-            deployment, and server management.
-          </>
-        ),
-        images: [
-          // {
-          //   src: "/images/projects/hosting-deployment/cover-01.jpg",
-          //   alt: "Hosting and Deployment project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        title: "Web Architecture &amp; Performance",
+        description: <>Headless CMS Integrations, Core Web Vitals Optimization, Technical SEO, Schema Markup, Google Tag Manager &amp; Analytics, WordPress (CPT/ACF, WooCommerce).</>,
+        images: [],
       },
     ],
   },
