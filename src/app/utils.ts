@@ -59,8 +59,11 @@ function getMDXData(dir: string) {
     });
 }
 
-export function getPosts(customPath = ['', '', '', '']) {
-    const postsDir = path.join(process.cwd(), ...customPath);
+export function getPosts(collection: 'blog' | 'work', locale: string) {
+    const postsDir = collection === 'blog'
+        ? path.join(process.cwd(), 'src', 'app', '[locale]', 'blog', 'posts', locale)
+        : path.join(process.cwd(), 'src', 'app', '[locale]', 'work', 'projects', locale);
+
     return getMDXData(postsDir);
 }
 

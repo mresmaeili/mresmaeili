@@ -1,19 +1,22 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
-import { baseURL, renderContent } from "@/app/resources";
-import { getTranslations } from "next-intl/server";
 
-export const runtime = "edge";
+const person = {
+  name: "Mostafa Esmaeili",
+  role: "Forward Deployed & Full-Stack Software Engineer",
+};
 
 export async function GET(request: Request) {
   let url = new URL(request.url);
   let title = url.searchParams.get("title") || "Portfolio";
-  const font = fetch(
-    new URL("../../../public/fonts/Inter.ttf", import.meta.url)
-  ).then((res) => res.arrayBuffer());
-  const fontData = await font;
-
-  const t = await getTranslations();
-  const { person } = renderContent(t);
+  const [fontFile, avatarFile] = await Promise.all([
+    readFile(path.join(process.cwd(), "public", "fonts", "Inter.ttf")),
+    readFile(path.join(process.cwd(), "public", "images", "avatar.webp")),
+  ]);
+  const fontData = new ArrayBuffer(fontFile.byteLength);
+  new Uint8Array(fontData).set(fontFile);
+  const avatarUrl = `data:image/webp;base64,${avatarFile.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -56,7 +59,7 @@ export async function GET(request: Request) {
             }}
           >
             <img
-              src={"https://" + baseURL + person.avatar}
+              src={avatarUrl}
               style={{
                 width: "12rem",
                 height: "12rem",

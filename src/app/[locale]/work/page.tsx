@@ -45,7 +45,7 @@ export default async function Work(
 ) {
     const { locale } = await params;
     setRequestLocale(locale);
-    let allProjects = getPosts(['src', 'app', '[locale]', 'work', 'projects', locale]);
+    let allProjects = getPosts('work', locale);
 
     const t = await getTranslations();
     const { person, work } = renderContent(t);

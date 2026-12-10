@@ -22,7 +22,7 @@ export async function generateStaticParams() {
 
     // Fetch posts for each locale
     for (const locale of locales) {
-        const posts = getPosts(['src', 'app', '[locale]', 'blog', 'posts', locale]);
+        const posts = getPosts('blog', locale);
         allPosts.push(...posts.map(post => ({
             slug: post.slug,
             locale: locale,
@@ -34,7 +34,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: BlogParams) {
 	const { slug, locale } = await params;
-	let post = getPosts(['src', 'app', '[locale]', 'blog', 'posts', locale]).find((post) => post.slug === slug)
+	let post = getPosts('blog', locale).find((post) => post.slug === slug)
 
 	if (!post) {
 		return
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: BlogParams) {
 export default async function Blog({ params }: BlogParams) {
 	const { locale, slug } = await params;
 	setRequestLocale(locale);
-	let post = getPosts(['src', 'app', '[locale]', 'blog', 'posts', locale]).find((post) => post.slug === slug)
+	let post = getPosts('blog', locale).find((post) => post.slug === slug)
 
 	if (!post) {
 		notFound()
