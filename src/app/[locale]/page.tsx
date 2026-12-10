@@ -13,14 +13,14 @@ import { Projects } from "@/components/work/Projects";
 import { baseURL, routes, renderContent } from "@/app/resources";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
-import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
-import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   const t = await getTranslations();
   const { home } = renderContent(t);
   const title = home.title;
@@ -51,13 +51,14 @@ export async function generateMetadata({
   };
 }
 
-export default function Home({
-  params: { locale },
+export default async function Home({
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  unstable_setRequestLocale(locale);
-  const t = useTranslations();
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
   const { home, about, person, newsletter } = renderContent(t);
   return (
     <Flex

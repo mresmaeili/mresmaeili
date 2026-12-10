@@ -2,12 +2,12 @@ import { Avatar, Button, Flex, Heading, Icon, IconButton, Tag, Text } from '@/on
 import { baseURL, renderContent } from '@/app/resources';
 import TableOfContents from '@/components/about/TableOfContents';
 import styles from '@/components/about/about.module.scss'
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
-import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 export async function generateMetadata(
-    {params: {locale}}: { params: { locale: string }}
+    {params}: { params: Promise<{ locale: string }> }
 ) {
+    const { locale } = await params;
     const t = await getTranslations();
     const {person, about, social } = renderContent(t);
 	const title = about.title;
@@ -38,11 +38,12 @@ export async function generateMetadata(
 	};
 }
 
-export default function About(
-    { params: {locale}}: { params: { locale: string }}
+export default async function About(
+    { params }: { params: Promise<{ locale: string }> }
 ) {
-    unstable_setRequestLocale(locale);
-    const t = useTranslations();
+    const { locale } = await params;
+    setRequestLocale(locale);
+    const t = await getTranslations();
     const {person, about, social } = renderContent(t);
     const structure = [
         { 
