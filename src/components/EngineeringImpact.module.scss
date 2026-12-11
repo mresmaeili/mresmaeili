@@ -1,0 +1,346 @@
+.section {
+  min-width: 0;
+}
+
+.desktopLayout {
+  display: none;
+  width: 100%;
+  min-height: 440px;
+  align-items: center;
+}
+
+.textColumn {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 440px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 24px;
+}
+
+.textColumnLeft {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.textColumnRight {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.copySlot {
+  display: flex;
+  flex: 0 0 152px;
+  width: 100%;
+  align-items: center;
+}
+
+.copyBlock {
+  width: 100%;
+  min-width: 0;
+}
+
+.copyBlockright {
+  text-align: right;
+}
+
+.copyBlockleft {
+  text-align: left;
+}
+
+.copyBlockcenter {
+  text-align: center;
+}
+
+.nodeTitle {
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+
+.centerStage {
+  position: relative;
+  flex: 0 0 460px;
+  width: 460px;
+  height: 440px;
+}
+
+.circuitLayer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 460px;
+  height: 440px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stageRing {
+  position: absolute;
+  z-index: 1;
+  width: 152px;
+  height: 152px;
+  transition: filter 300ms ease-out;
+}
+
+.stageRingActive {
+  filter: drop-shadow(
+    0 0 4px color-mix(in srgb, currentColor 42%, transparent)
+  );
+}
+
+.stageRingHubActive {
+  filter: drop-shadow(
+    0 0 2px color-mix(in srgb, currentColor 25%, transparent)
+  );
+}
+
+.radialSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(
+    0 0 1px color-mix(in srgb, currentColor 20%, transparent)
+  );
+}
+
+.radialBezel {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1.5;
+}
+
+.radialHalo {
+  filter: drop-shadow(
+    0 0 1.5px color-mix(in srgb, currentColor 22%, transparent)
+  );
+}
+
+.radialBorder {
+  filter: drop-shadow(
+    0 0 1px color-mix(in srgb, currentColor 20%, transparent)
+  );
+}
+
+.stageRingActive .radialBorder,
+.mobileNodeActive .radialBorder {
+  stroke-opacity: 0.96;
+}
+
+.stageRingHubActive .radialBorder {
+  stroke-opacity: 0.9;
+}
+
+.metric,
+.badgeMetric {
+  fill: currentColor;
+  font-family: inherit;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.metric {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.badgeMetric {
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.hubVisual {
+  transition: filter 300ms ease-out;
+}
+
+.hubVisualActive {
+  filter: drop-shadow(0 0 2px rgba(203, 213, 225, 0.18));
+}
+
+.chipCorner {
+  stroke-width: 2.2px;
+  stroke-linecap: round;
+  opacity: 0;
+  transition:
+    opacity 300ms ease-out,
+    filter 300ms ease-out;
+}
+
+.chipCornerActive {
+  opacity: 0.52;
+  filter: drop-shadow(
+    0 0 1px color-mix(in srgb, currentColor 28%, transparent)
+  );
+}
+
+.hubVisualActive .chipCorner {
+  opacity: 0.3;
+  filter: drop-shadow(
+    0 0 1px color-mix(in srgb, currentColor 18%, transparent)
+  );
+}
+
+.primaryTrace,
+.pcbTrace,
+.pcbVia,
+.ringVia {
+  transition:
+    opacity 300ms ease-out,
+    filter 300ms ease-out;
+}
+
+.primaryTrace {
+  opacity: 0.42;
+  filter: drop-shadow(
+    0 0 1px color-mix(in srgb, currentColor 20%, transparent)
+  );
+}
+
+.pcbTrace {
+  opacity: 0.4;
+}
+
+.pcbVia {
+  opacity: 0.4;
+}
+
+.ringVia {
+  opacity: 0.64;
+}
+
+.traceActive {
+  opacity: 0.92;
+  filter: drop-shadow(
+    0 0 3px color-mix(in srgb, currentColor 42%, transparent)
+  );
+}
+
+.traceHubActive {
+  opacity: 0.72;
+  filter: drop-shadow(
+    0 0 2px color-mix(in srgb, currentColor 25%, transparent)
+  );
+}
+
+.hubLabel {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 94px;
+  height: 94px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #171d26;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  padding-inline: 8px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  text-shadow:
+    0 -1px 1px rgba(0, 0, 0, 0.82),
+    1px 1px 0 rgba(255, 255, 255, 0.36);
+  transition:
+    color 300ms ease-out,
+    filter 300ms ease-out,
+    text-shadow 300ms ease-out;
+}
+
+.hubLabelActive {
+  color: #202833;
+  filter: drop-shadow(0 0 1px rgba(226, 232, 240, 0.16));
+  text-shadow:
+    0 -1px 1px rgba(0, 0, 0, 0.84),
+    1px 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+.hubLabel span {
+  white-space: nowrap;
+}
+
+.mobileGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.mobileNode {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.mobileVisual {
+  width: min(152px, 45vw);
+  aspect-ratio: 1;
+  transition: filter 300ms ease-out;
+}
+
+.mobileNodeActive .mobileVisual {
+  filter: drop-shadow(
+    0 0 4px color-mix(in srgb, currentColor 42%, transparent)
+  );
+}
+
+@media (max-width: 767px) {
+  .mobileGrid {
+    margin-top: 1rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobileGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+
+  .mobileVisual {
+    width: min(152px, 42vw);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sectionIntro {
+    display: none;
+  }
+
+  .desktopLayout {
+    display: flex;
+  }
+
+  .mobileGrid {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageRing,
+  .hubVisual,
+  .hubLabel,
+  .mobileVisual,
+  .chipCorner,
+  .primaryTrace,
+  .pcbTrace,
+  .pcbVia,
+  .ringVia {
+    transition: none;
+  }
+
+  .stageRingActive,
+  .stageRingHubActive,
+  .hubVisualActive,
+  .mobileNodeActive .mobileVisual {
+    transform: none;
+  }
+}

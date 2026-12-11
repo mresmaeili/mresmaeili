@@ -3,18 +3,17 @@ import React from "react";
 import {
   Heading,
   Flex,
-  Grid,
   Text,
   Button,
   Avatar,
   RevealFx,
 } from "@/once-ui/components";
 import { Projects } from "@/components/work/Projects";
-import styles from "@/components/blog/Posts.module.scss";
 
 import { baseURL, routes, renderContent } from "@/app/resources";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
+import { EngineeringImpact } from "@/components/EngineeringImpact";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({
@@ -66,9 +65,9 @@ export default async function Home({
     <Flex
       maxWidth="m"
       fillWidth
-      gap="xl"
       direction="column"
       alignItems="center"
+      style={{ gap: "clamp(28px, 3.5vw, 48px)" }}
     >
       <script
         type="application/ld+json"
@@ -130,55 +129,20 @@ export default async function Home({
           </RevealFx>
         </Flex>
       </Flex>
-      <Flex fillWidth direction="column" gap="m" paddingX="l">
-        <Flex direction="column" gap="s">
+      <EngineeringImpact
+        title={home.impact.title}
+        subtitle={home.impact.subtitle}
+      />
+      <Flex fillWidth direction="column" gap="m">
+        <Flex fillWidth direction="column" gap="s" paddingX="l">
           <Heading as="h2" variant="display-strong-s">
-            {home.impact.title}
+            Featured Case Studies
           </Heading>
-          <Text
-            wrap="balance"
-            onBackground="neutral-weak"
-            variant="body-default-l"
-          >
-            {home.impact.subtitle}
-          </Text>
         </Flex>
-        <Grid
-          columns="repeat(2, minmax(0, 1fr))"
-          mobileColumns="1col"
-          fillWidth
-          gap="m"
-        >
-          {home.impact.cards.map((card) => (
-            <Flex
-              as="article"
-              key={card.title}
-              className={styles.hover}
-              fillWidth
-              direction="column"
-              gap="s"
-              padding="l"
-              background="surface"
-              radius="l"
-              style={{ border: "1px solid var(--neutral-alpha-weak)" }}
-            >
-              <Heading as="h3" variant="heading-strong-m" wrap="balance">
-                {card.title}
-              </Heading>
-              <Text
-                wrap="balance"
-                onBackground="neutral-weak"
-                variant="body-default-m"
-              >
-                {card.description}
-              </Text>
-            </Flex>
-          ))}
-        </Grid>
+        <RevealFx translateY="16" delay={0.6}>
+          <Projects range={[1, 3]} locale={locale} />
+        </RevealFx>
       </Flex>
-      <RevealFx translateY="16" delay={0.6}>
-        <Projects range={[1, 3]} locale={locale} />
-      </RevealFx>
       <Flex fillWidth paddingX="l" justifyContent="center">
         <Button
           href={`/${locale}/work`}
