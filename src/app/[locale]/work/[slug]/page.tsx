@@ -140,9 +140,9 @@ export default async function Project({ params }: WorkParams) {
 					aspectRatio="16 / 9"
 					radius="m"
 					objectFit="contain"
+					transparentBackground
 					alt="image"
-					src={post.metadata.images[0]}
-					style={{ background: 'var(--surface-background)' }}/>
+					src={post.metadata.images[0]}/>
 			)}
 			<Flex style={{margin: 'auto'}}
 				as="article"

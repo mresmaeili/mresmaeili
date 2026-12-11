@@ -15,6 +15,7 @@ export type SmartImageProps = ImageProps & {
   alt?: string;
   isLoading?: boolean;
   objectFit?: CSSProperties["objectFit"];
+  transparentBackground?: boolean;
   enlarge?: boolean;
   src: string;
 };
@@ -28,6 +29,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
   alt = "",
   isLoading = false,
   objectFit = "cover",
+  transparentBackground = false,
   enlarge = false,
   src,
   ...props
@@ -81,7 +83,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
         ref={imageRef}
         fillWidth
         position="relative"
-        {...(!isEnlarged && { background: "neutral-medium" })}
+        {...(!isEnlarged && !transparentBackground && { background: "neutral-medium" })}
         style={{
           outline: "none",
           overflow: "hidden",

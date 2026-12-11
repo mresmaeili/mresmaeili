@@ -70,9 +70,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                             alt={title}
                             aspectRatio="16 / 9"
                             objectFit="contain"
+                            transparentBackground
                             src={images[activeIndex]}
                             style={{
-                                background: 'var(--surface-background)',
                                 border: '1px solid var(--neutral-alpha-weak)',
                                 ...(images.length > 1 && {
                                     cursor: 'pointer',
