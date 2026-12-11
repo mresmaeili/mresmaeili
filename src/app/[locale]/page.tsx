@@ -3,12 +3,14 @@ import React from "react";
 import {
   Heading,
   Flex,
+  Grid,
   Text,
   Button,
   Avatar,
   RevealFx,
 } from "@/once-ui/components";
 import { Projects } from "@/components/work/Projects";
+import styles from "@/components/blog/Posts.module.scss";
 
 import { baseURL, routes, renderContent } from "@/app/resources";
 import { Mailchimp } from "@/components";
@@ -127,6 +129,52 @@ export default async function Home({
             </Button>
           </RevealFx>
         </Flex>
+      </Flex>
+      <Flex fillWidth direction="column" gap="m" paddingX="l">
+        <Flex direction="column" gap="s">
+          <Heading as="h2" variant="display-strong-s">
+            {home.impact.title}
+          </Heading>
+          <Text
+            wrap="balance"
+            onBackground="neutral-weak"
+            variant="body-default-l"
+          >
+            {home.impact.subtitle}
+          </Text>
+        </Flex>
+        <Grid
+          columns="repeat(2, minmax(0, 1fr))"
+          mobileColumns="1col"
+          fillWidth
+          gap="m"
+        >
+          {home.impact.cards.map((card) => (
+            <Flex
+              as="article"
+              key={card.title}
+              className={styles.hover}
+              fillWidth
+              direction="column"
+              gap="s"
+              padding="l"
+              background="surface"
+              radius="l"
+              style={{ border: "1px solid var(--neutral-alpha-weak)" }}
+            >
+              <Heading as="h3" variant="heading-strong-m" wrap="balance">
+                {card.title}
+              </Heading>
+              <Text
+                wrap="balance"
+                onBackground="neutral-weak"
+                variant="body-default-m"
+              >
+                {card.description}
+              </Text>
+            </Flex>
+          ))}
+        </Grid>
       </Flex>
       <RevealFx translateY="16" delay={0.6}>
         <Projects range={[1, 1]} locale={locale} />

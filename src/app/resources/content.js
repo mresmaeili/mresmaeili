@@ -50,8 +50,8 @@ const social = [
 
 const home = {
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  title: `${person.name} — ${person.role}`,
+  description: `${person.name} — ${person.role}. I build performant web platforms, scalable backend systems, and automated cloud deployments.`,
   headline: <>Forward Deployed &amp; Full-Stack Software Engineer</>,
   subline: (
     <>
@@ -65,6 +65,32 @@ const home = {
       <InlineCode>AI-Native Workflows</InlineCode>
     </>
   ),
+  impact: {
+    title: "Engineering Impact",
+    subtitle: "I measure architecture by how it performs under real production workloads.",
+    cards: [
+      {
+        title: "40% Faster Page Loads",
+        description:
+          "I migrate monolithic legacy systems to decoupled Next.js and Headless CMS architectures, cutting average page load times by 40% while keeping content management effortless.",
+      },
+      {
+        title: "25%+ Core Web Vitals",
+        description:
+          "I engineer custom frontends with strategic caching, lazy loading, and structured schema markup, improving Core Web Vitals by over 25% for stronger organic performance.",
+      },
+      {
+        title: "End-to-End Automation",
+        description:
+          "I eliminate manual bottlenecks by building stateful Node.js and Telegraf Telegram bots with MongoDB and integrated admin dashboards for automated onboarding, wallets, and workflows.",
+      },
+      {
+        title: "Automated Cloud CI/CD",
+        description:
+          "I standardize environments with Docker and automate GitHub Actions pipelines across Oracle Cloud, Vercel, and WP Engine for stable, repeatable production releases.",
+      },
+    ],
+  },
 };
 
 const about = {

@@ -46,21 +46,34 @@ const createI18nContent = (t) => {
 
   const home = {
     label: t("home.label"),
-    title: t("home.title", { name: person.name }),
-    description: t("home.description", { role: person.role }),
+    title: t("home.title", { name: person.name, role: person.role }),
+    description: t("home.description", { name: person.name, role: person.role }),
     headline: <>Forward Deployed &amp; Full-Stack Software Engineer</>,
     subline: (
       <>
-        Forward Deployed &amp; Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js &amp; MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows.
+        Forward Deployed &amp; Full-Stack Software Engineer with 6+ years of
+        experience and an M.Sc. in Computer Engineering. I turn ambiguous
+        requirements into fast Next.js web platforms, scalable Node.js &amp;
+        MongoDB backends, automated Telegram systems, and containerized CI/CD
+        deployments using AI-native engineering workflows.
         <br />
         <br />
-        <InlineCode>Next.js</InlineCode> <InlineCode>React</InlineCode>
-        <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode> <InlineCode>MongoDB</InlineCode>
-        <InlineCode>Redis</InlineCode> <InlineCode>Docker</InlineCode>
-        <InlineCode>Headless CMS</InlineCode> <InlineCode>PHP</InlineCode>
+        <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode>{" "}
+        <InlineCode>Next.js</InlineCode> <InlineCode>Tailwind CSS</InlineCode>{" "}
+        <InlineCode>MongoDB</InlineCode> <InlineCode>MySQL</InlineCode>{" "}
+        <InlineCode>Redis</InlineCode> <InlineCode>Docker</InlineCode>{" "}
+        <InlineCode>Headless CMS</InlineCode>{" "}
         <InlineCode>AI-Native Workflows</InlineCode>
       </>
     ),
+    impact: {
+      title: t("home.impact.title"),
+      subtitle: t("home.impact.subtitle"),
+      cards: ["card1", "card2", "card3", "card4"].map((card) => ({
+        title: t(`home.impact.${card}.title`),
+        description: t(`home.impact.${card}.description`),
+      })),
+    },
   };
 
   const about = {
@@ -96,10 +109,29 @@ const createI18nContent = (t) => {
           timeframe: "Jul 2023 – Present",
           role: "Forward Deployed Full-Stack Engineer",
           achievements: [
-            <>Owned the full delivery lifecycle—from requirements discovery and architecture planning to production deployment and post-launch maintenance—for international corporate and e-commerce clients.</>,
-            <>Architected legacy-to-modern migrations from monolithic and static sites to decoupled Next.js, Tailwind CSS, and Headless CMS stacks, reducing average page load times by 40% while preserving client editorial workflows.</>,
-            <>Built and deployed stateful Node.js, Telegraf, and MongoDB Telegram e-commerce and service automation systems featuring user wallets, referral workflows, and in-chat admin panels, automated with Docker and GitHub Actions on Oracle Cloud.</>,
-            <>Evaluated complex full-stack software engineering workflows, code diffs, and AI agent outputs for international AI training platforms, establishing strict architectural quality and correctness rubrics.</>,
+            <>
+              Owned the full delivery lifecycle—from requirements discovery and
+              architecture planning to production deployment and post-launch
+              maintenance—for international corporate and e-commerce clients.
+            </>,
+            <>
+              Architected legacy-to-modern migrations from monolithic and static
+              sites to decoupled Next.js, Tailwind CSS, and Headless CMS stacks,
+              reducing average page load times by 40% while preserving client
+              editorial workflows.
+            </>,
+            <>
+              Built and deployed stateful Node.js, Telegraf, and MongoDB
+              Telegram e-commerce and service automation systems featuring user
+              wallets, referral workflows, and in-chat admin panels, automated
+              with Docker and GitHub Actions on Oracle Cloud.
+            </>,
+            <>
+              Evaluated complex full-stack software engineering workflows, code
+              diffs, and AI agent outputs for international AI training
+              platforms, establishing strict architectural quality and
+              correctness rubrics.
+            </>,
           ],
           images: [],
         },
@@ -108,10 +140,27 @@ const createI18nContent = (t) => {
           timeframe: "Jan 2020 – Jun 2023",
           role: "Web Developer",
           achievements: [
-            <>Built modular, scalable web applications using React, Next.js, and Tailwind CSS connected to headless CMS platforms for dynamic, client-editable content.</>,
-            <>Improved Core Web Vitals by 25%+ through strategic lazy loading, caching, and structured metadata, strengthening technical SEO and organic visibility.</>,
-            <>Engineered custom WordPress themes (CPT/ACF), PHP/JavaScript extensions, and third-party API integrations, while extending and maintaining legacy PrestaShop, OpenCart, and Drupal platforms.</>,
-            <>Collaborated in cross-functional Agile teams (Jira/GitLab), standardizing local environments with Docker and directing full-cycle site migrations and deployments via Plesk, cPanel, and WP Engine.</>,
+            <>
+              Built modular, scalable web applications using React, Next.js, and
+              Tailwind CSS connected to headless CMS platforms for dynamic,
+              client-editable content.
+            </>,
+            <>
+              Improved Core Web Vitals by 25%+ through strategic lazy loading,
+              caching, and structured metadata, strengthening technical SEO and
+              organic visibility.
+            </>,
+            <>
+              Engineered custom WordPress themes (CPT/ACF), PHP/JavaScript
+              extensions, and third-party API integrations, while extending and
+              maintaining legacy PrestaShop, OpenCart, and Drupal platforms.
+            </>,
+            <>
+              Collaborated in cross-functional Agile teams (Jira/GitLab),
+              standardizing local environments with Docker and directing
+              full-cycle site migrations and deployments via Plesk, cPanel, and
+              WP Engine.
+            </>,
           ],
           images: [],
         },
@@ -123,7 +172,14 @@ const createI18nContent = (t) => {
       institutions: [
         {
           name: "M.Sc. Computer Engineering",
-          description: <>Beykoz University, Istanbul, Turkey, 2023 – 2026<br />Relevant Coursework: Machine Learning, Neural Networks, Speech and Language Processing.</>,
+          description: (
+            <>
+              Beykoz University, Istanbul, Turkey, 2023 – 2026
+              <br />
+              Relevant Coursework: Machine Learning, Neural Networks, Speech and
+              Language Processing.
+            </>
+          ),
         },
         {
           name: "B.Sc. Information Technology Engineering",
@@ -137,27 +193,53 @@ const createI18nContent = (t) => {
       skills: [
         {
           title: "Frontend",
-          description: <>JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, HTML5, CSS3, i18next, Figma-to-Code implementation.</>,
+          description: (
+            <>
+              JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS,
+              HTML5, CSS3, i18next, Figma-to-Code implementation.
+            </>
+          ),
           images: [],
         },
         {
           title: "Backend &amp; Automation",
-          description: <>Node.js, Express, MongoDB (Mongoose), Redis, MySQL, PHP, REST APIs, OAuth, JWT, Telegraf.</>,
+          description: (
+            <>
+              Node.js, Express, MongoDB (Mongoose), Redis, MySQL, PHP, REST
+              APIs, OAuth, JWT, Telegraf.
+            </>
+          ),
           images: [],
         },
         {
           title: "AI-Native Engineering &amp; Evaluation",
-          description: <>Claude Code, Cursor, GitHub Copilot, CLI Coding Agents, LLM Prompt &amp; Code Rubric Evaluation.</>,
+          description: (
+            <>
+              Claude Code, Cursor, GitHub Copilot, CLI Coding Agents, LLM Prompt
+              &amp; Code Rubric Evaluation.
+            </>
+          ),
           images: [],
         },
         {
           title: "Cloud, DevOps &amp; Tooling",
-          description: <>Docker, GitHub Actions (CI/CD), Oracle Cloud (OCI), Vercel, Git, GitLab, Webpack, NPM, Plesk, cPanel, WP Engine.</>,
+          description: (
+            <>
+              Docker, GitHub Actions (CI/CD), Oracle Cloud (OCI), Vercel, Git,
+              GitLab, Webpack, NPM, Plesk, cPanel, WP Engine.
+            </>
+          ),
           images: [],
         },
         {
           title: "Web Architecture &amp; Performance",
-          description: <>Headless CMS Integrations, Core Web Vitals Optimization, Technical SEO, Schema Markup, Google Tag Manager &amp; Analytics, WordPress (CPT/ACF, WooCommerce).</>,
+          description: (
+            <>
+              Headless CMS Integrations, Core Web Vitals Optimization, Technical
+              SEO, Schema Markup, Google Tag Manager &amp; Analytics, WordPress
+              (CPT/ACF, WooCommerce).
+            </>
+          ),
           images: [],
         },
       ],

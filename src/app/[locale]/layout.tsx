@@ -23,17 +23,17 @@ export async function generateMetadata(
 	const { locale } = await params;
 
 	const t = await getTranslations();
-	const { person, home } = renderContent(t);
+	const { home } = renderContent(t);
 
 	return {
 		metadataBase: new URL(`https://${baseURL}/${locale}`),
 		title: home.title,
 		description: home.description,
 		openGraph: {
-			title: `${person.firstName}'s Portfolio`,
-			description: 'Portfolio website showcasing my work.',
+			title: home.title,
+			description: home.description,
 			url: baseURL,
-			siteName: `${person.firstName}'s Portfolio`,
+			siteName: home.title,
 			locale: 'en_US',
 			type: 'website',
 		},

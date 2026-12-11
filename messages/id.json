@@ -12,7 +12,27 @@
     "title": "Portofolio {name}",
     "description": "Situs web portofolio yang menampilkan karya saya sebagai {role}",
     "headline": "Insinyur desain dan pembangun",
-    "subline": "Saya Selene, seorang insinyur desain di FLY, di mana saya membuat pengalaman pengguna yang intuitif. Setelah jam kerja, saya mengerjakan proyek-proyek pribadi."
+    "subline": "Saya Selene, seorang insinyur desain di FLY, di mana saya membuat pengalaman pengguna yang intuitif. Setelah jam kerja, saya mengerjakan proyek-proyek pribadi.",
+    "impact": {
+      "title": "Dampak Rekayasa",
+      "subtitle": "Saya mengukur arsitektur dari kinerjanya dalam beban kerja produksi nyata.",
+      "card1": {
+        "title": "Pemuatan Halaman 40% Lebih Cepat",
+        "description": "Saya memigrasikan sistem lama monolitik ke arsitektur Next.js dan Headless CMS yang terpisah, memangkas waktu pemuatan halaman rata-rata sebesar 40% sambil menjaga pengelolaan konten tetap mudah."
+      },
+      "card2": {
+        "title": "Core Web Vitals Lebih dari 25%",
+        "description": "Saya merekayasa frontend khusus dengan caching strategis, lazy loading, dan markup schema terstruktur, meningkatkan Core Web Vitals lebih dari 25% untuk performa organik yang lebih kuat."
+      },
+      "card3": {
+        "title": "Otomatisasi Menyeluruh",
+        "description": "Saya menghilangkan hambatan manual dengan membangun bot Telegram Node.js dan Telegraf stateful dengan MongoDB serta dasbor admin terintegrasi untuk otomatisasi onboarding, dompet, dan alur kerja."
+      },
+      "card4": {
+        "title": "CI/CD Cloud Otomatis",
+        "description": "Saya menstandarkan lingkungan dengan Docker dan mengotomatiskan pipeline GitHub Actions di Oracle Cloud, Vercel, dan WP Engine untuk rilis produksi yang stabil dan dapat diulang."
+      }
+    }
   },
   "about": {
     "label": "Tentang",

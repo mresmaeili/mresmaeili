@@ -1,9 +1,9 @@
 ---
 title: "Telegram E-Commerce & Service Automation Suite"
 publishedAt: "2026-01-15"
-summary: "Stateful Node.js, Telegraf, and MongoDB bots with automated onboarding, user wallets, referral tracking, and in-chat admin panels deployed via Docker and GitHub Actions on Oracle Cloud."
+summary: "I built stateful Telegram automation with Node.js, Telegraf, and MongoDB, including automated onboarding, wallets, referrals, and in-chat admin panels deployed on Oracle Cloud."
 images:
-  - "/images/projects/project-02/cover-1.jpg"
+  - "/images/projects/telegram-ecommerce-service-automation-suite/telegram-automation-suite.webp"
 
 team:
   - name: "Mostafa Esmaeili"
@@ -16,26 +16,15 @@ team:
 
 ## Overview
 
-Built stateful Telegram e-commerce and service automation bots using Node.js, Telegraf, and MongoDB. The systems consolidate customer onboarding, payments, referrals, account management, and operations into conversational workflows.
+I built a stateful Telegram automation platform with Node.js, Telegraf, and MongoDB to manage customer workflows through persistent conversational sessions.
 
 ## Key Features
 
-- **Automated Onboarding**: Guided users through service and e-commerce flows with persistent state stored in MongoDB.
-- **Wallet and Referral Workflows**: Managed balances, referral tracking, and account actions inside Telegram.
-- **In-Chat Administration**: Provided operational teams with admin panels and moderation controls without requiring a separate application.
-- **Reliable Deployment**: Containerized services and automated delivery with Docker and GitHub Actions on Oracle Cloud.
+- **Customer onboarding**: I automated guided onboarding flows and persisted user state in MongoDB.
+- **Wallet and balance management**: I implemented in-chat balance and wallet workflows.
+- **Referral tracking**: I built persistent referral tracking into the bot experience.
+- **Admin controls**: I added in-chat admin panels for operational tasks.
 
-## Technologies Used
+## Infrastructure
 
-- **Node.js and Telegraf**: Bot logic and Telegram interaction handling.
-- **MongoDB**: Persistent user, wallet, referral, and service state.
-- **Docker**: Reproducible runtime environments.
-- **GitHub Actions and Oracle Cloud**: CI/CD automation and production hosting.
-
-## Challenges and Learnings
-
-Stateful conversational flows required careful handling of session recovery, idempotency, wallet actions, and operational edge cases. MongoDB state modeling and containerized deployment improved reliability and made the bots easier to maintain across live environments.
-
-## Outcome
-
-The suite automated repetitive customer and administrative operations in Telegram while keeping users and operators inside a focused in-chat experience.
+I containerized the platform with Docker and deployed it to Oracle Cloud (OCI) through automated GitHub Actions CI/CD pipelines.

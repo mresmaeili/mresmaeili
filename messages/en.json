@@ -9,10 +9,30 @@
   },
   "home": {
     "label": "Home",
-    "title": "{name}'s Portfolio",
-    "description": "Portfolio website showcasing my work as a {role}",
+    "title": "{name} — {role}",
+    "description": "{name} — {role}. I build performant web platforms, scalable backend systems, and automated cloud deployments.",
     "headline": "Forward Deployed & Full-Stack Software Engineer",
-    "subline": "Forward Deployed & Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js & MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows."
+    "subline": "Forward Deployed & Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js & MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows.",
+    "impact": {
+      "title": "Engineering Impact",
+      "subtitle": "I measure architecture by how it performs under real production workloads.",
+      "card1": {
+        "title": "40% Faster Page Loads",
+        "description": "I migrate monolithic legacy systems to decoupled Next.js and Headless CMS architectures, cutting average page load times by 40% while keeping content management effortless."
+      },
+      "card2": {
+        "title": "25%+ Core Web Vitals",
+        "description": "I engineer custom frontends with strategic caching, lazy loading, and structured schema markup, improving Core Web Vitals by over 25% for stronger organic performance."
+      },
+      "card3": {
+        "title": "End-to-End Automation",
+        "description": "I eliminate manual bottlenecks by building stateful Node.js and Telegraf Telegram bots with MongoDB and integrated admin dashboards for automated onboarding, wallets, and workflows."
+      },
+      "card4": {
+        "title": "Automated Cloud CI/CD",
+        "description": "I standardize environments with Docker and automate GitHub Actions pipelines across Oracle Cloud, Vercel, and WP Engine for stable, repeatable production releases."
+      }
+    }
   },
   "about": {
     "label": "About",
