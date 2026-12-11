@@ -139,8 +139,10 @@ export default async function Project({ params }: WorkParams) {
 				<SmartImage
 					aspectRatio="16 / 9"
 					radius="m"
+					objectFit="contain"
 					alt="image"
-					src={post.metadata.images[0]}/>
+					src={post.metadata.images[0]}
+					style={{ background: 'var(--surface-background)' }}/>
 			)}
 			<Flex style={{margin: 'auto'}}
 				as="article"
