@@ -58,10 +58,15 @@ const home = {
       Forward Deployed &amp; Full-Stack Software Engineer with 6+ years of experience and an M.Sc. in Computer Engineering. I turn ambiguous requirements into fast Next.js web platforms, scalable Node.js &amp; MongoDB backends, automated Telegram systems, and containerized CI/CD deployments using AI-native engineering workflows.
       <br />
       <br />
-      <InlineCode>Next.js</InlineCode> <InlineCode>React</InlineCode>
-      <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode> <InlineCode>MongoDB</InlineCode>
-      <InlineCode>Redis</InlineCode> <InlineCode>Docker</InlineCode>
-      <InlineCode>Headless CMS</InlineCode> <InlineCode>PHP</InlineCode>
+      <InlineCode>TypeScript</InlineCode>{" "}
+      <InlineCode>Node.js</InlineCode>{" "}
+      <InlineCode>Next.js</InlineCode>{" "}
+      <InlineCode>Tailwind CSS</InlineCode>{" "}
+      <InlineCode>MongoDB</InlineCode>{" "}
+      <InlineCode>MySQL</InlineCode>{" "}
+      <InlineCode>Redis</InlineCode>{" "}
+      <InlineCode>Docker</InlineCode>{" "}
+      <InlineCode>Headless CMS</InlineCode>{" "}
       <InlineCode>AI-Native Workflows</InlineCode>
     </>
   ),

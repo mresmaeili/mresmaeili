@@ -9,10 +9,27 @@ interface ProjectsProps {
 }
 
 export function Projects({ range, locale }: ProjectsProps) {
-    let allProjects = getPosts('work', locale);
+    const allProjects = getPosts('work', locale);
 
     const sortedProjects = allProjects.sort((a, b) => {
-        return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+        const orderA = a.metadata.order;
+        const orderB = b.metadata.order;
+        const publishedAtOrder =
+            new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+
+        if (orderA !== undefined && orderB !== undefined) {
+            return orderA - orderB || publishedAtOrder || a.slug.localeCompare(b.slug);
+        }
+
+        if (orderA !== undefined) {
+            return -1;
+        }
+
+        if (orderB !== undefined) {
+            return 1;
+        }
+
+        return publishedAtOrder || a.slug.localeCompare(b.slug);
     });
 
     const displayedProjects = range
