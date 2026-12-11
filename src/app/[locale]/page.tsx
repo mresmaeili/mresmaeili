@@ -8,13 +8,14 @@ import {
   Avatar,
   RevealFx,
 } from "@/once-ui/components";
-import { Projects } from "@/components/work/Projects";
-
 import { baseURL, routes, renderContent } from "@/app/resources";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
+import { FeaturedCaseStudies } from "@/components/FeaturedCaseStudies";
 import { EngineeringImpact } from "@/components/EngineeringImpact";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
+import styles from "./page.module.scss";
 
 export async function generateMetadata({
   params,
@@ -67,7 +68,7 @@ export default async function Home({
       fillWidth
       direction="column"
       alignItems="center"
-      style={{ gap: "clamp(28px, 3.5vw, 48px)" }}
+      className={styles.homePage}
     >
       <script
         type="application/ld+json"
@@ -91,7 +92,13 @@ export default async function Home({
           }),
         }}
       />
-      <Flex fillWidth direction="column" paddingY="l" gap="m">
+      <Flex
+        fillWidth
+        direction="column"
+        paddingY="l"
+        gap="m"
+        className={styles.heroSection}
+      >
         <Flex direction="column" fillWidth maxWidth="s" gap="m">
           <RevealFx translateY="4">
             <Heading wrap="balance" variant="display-strong-l">
@@ -133,26 +140,7 @@ export default async function Home({
         title={home.impact.title}
         subtitle={home.impact.subtitle}
       />
-      <Flex fillWidth direction="column" gap="m">
-        <Flex fillWidth direction="column" gap="s" paddingX="l">
-          <Heading as="h2" variant="display-strong-s">
-            Featured Case Studies
-          </Heading>
-        </Flex>
-        <RevealFx translateY="16" delay={0.6}>
-          <Projects range={[1, 3]} locale={locale} />
-        </RevealFx>
-      </Flex>
-      <Flex fillWidth paddingX="l" justifyContent="center">
-        <Button
-          href={`/${locale}/work`}
-          variant="tertiary"
-          suffixIcon="chevronRight"
-          size="m"
-        >
-          View all projects
-        </Button>
-      </Flex>
+      <FeaturedCaseStudies locale={locale} />
       {/* {routes["/blog"] && (
         <Flex fillWidth paddingX="20">
           <Posts range={[1, 2]} columns="2" locale={locale} />

@@ -190,7 +190,6 @@ export function EngineeringImpact({
       fillWidth
       direction="column"
       gap="m"
-      paddingX="l"
       className={styles.section}
     >
       <Flex

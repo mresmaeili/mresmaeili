@@ -1,5 +1,6 @@
 .section {
   min-width: 0;
+  padding-inline: var(--responsive-space-l);
 }
 
 .desktopLayout {
@@ -299,6 +300,18 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .section {
+    padding-inline: var(--responsive-space-m);
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-inline: var(--responsive-space-s);
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
   .mobileGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -311,6 +324,11 @@
 }
 
 @media (min-width: 1024px) {
+  .section {
+    min-height: var(--home-section-height, 100svh);
+    justify-content: center;
+  }
+
   .sectionIntro {
     display: none;
   }
