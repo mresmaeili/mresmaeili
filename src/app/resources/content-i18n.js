@@ -1,5 +1,3 @@
-import { InlineCode } from "@/once-ui/components";
-
 const createI18nContent = (t) => {
   const person = {
     firstName: "Mostafa",
@@ -14,7 +12,7 @@ const createI18nContent = (t) => {
   };
 
   const newsletter = {
-    display: true,
+    display: false,
     title: <>{t("newsletter.title", { firstName: person.firstName })}</>,
     description: <>{t("newsletter.description")}</>,
   };
@@ -59,17 +57,20 @@ const createI18nContent = (t) => {
         requirements into fast Next.js web platforms, scalable Node.js &amp;
         MongoDB backends, automated Telegram systems, and containerized CI/CD
         deployments using AI-native engineering workflows.
-        <br />
-        <br />
-        <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode>{" "}
-        <InlineCode>Next.js</InlineCode> <InlineCode>Tailwind CSS</InlineCode>{" "}
-        <InlineCode>MongoDB</InlineCode> <InlineCode>MySQL</InlineCode>{" "}
-        <br />
-        <InlineCode>Git</InlineCode> <InlineCode>Docker</InlineCode>{" "}
-        <InlineCode>Headless CMS</InlineCode>{" "}
-        <InlineCode>AI-Native Workflows</InlineCode>
       </>
     ),
+    techStack: [
+      "TypeScript",
+      "Node.js",
+      "Next.js",
+      "Tailwind CSS",
+      "MongoDB",
+      "MySQL",
+      "Git",
+      "Docker",
+      "Headless CMS",
+      "AI-Native Workflows",
+    ],
     impact: {
       title: t("home.impact.title"),
       subtitle: t("home.impact.subtitle"),
@@ -270,79 +271,7 @@ const createI18nContent = (t) => {
     label: t("gallery.label"),
     title: t("gallery.title"),
     description: t("gallery.description", { name: person.name }),
-    // Images from https://pexels.com
-    images: [
-      {
-        src: "/images/gallery/img-01.jpg",
-        alt: "image",
-        orientation: "vertical",
-      },
-      {
-        src: "/images/gallery/img-02.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-03.jpg",
-        alt: "image",
-        orientation: "vertical",
-      },
-      {
-        src: "/images/gallery/img-04.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-05.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-06.jpg",
-        alt: "image",
-        orientation: "vertical",
-      },
-      {
-        src: "/images/gallery/img-07.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-08.jpg",
-        alt: "image",
-        orientation: "vertical",
-      },
-      {
-        src: "/images/gallery/img-09.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-10.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-11.jpg",
-        alt: "image",
-        orientation: "vertical",
-      },
-      {
-        src: "/images/gallery/img-12.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-13.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-      {
-        src: "/images/gallery/img-14.jpg",
-        alt: "image",
-        orientation: "horizontal",
-      },
-    ],
+    images: /** @type {{ src: string, alt: string, orientation: "vertical" | "horizontal" }[]} */ ([]),
   };
   return {
     person,

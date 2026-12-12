@@ -561,6 +561,7 @@ function ImpactCopy({
         wrap="balance"
         onBackground="neutral-weak"
         variant="body-default-s"
+        className={align === "center" ? styles.mobileDescription : undefined}
       >
         {node.description}
       </Text>

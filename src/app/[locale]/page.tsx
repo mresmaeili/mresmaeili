@@ -7,6 +7,7 @@ import {
   Button,
   Avatar,
   RevealFx,
+  InlineCode,
 } from "@/once-ui/components";
 import { baseURL, routes, renderContent } from "@/app/resources";
 import { Mailchimp } from "@/components";
@@ -114,6 +115,21 @@ export default async function Home({
               {home.subline}
             </Text>
           </RevealFx>
+          <div className={styles.techStack}>
+            {home.techStack.slice(0, -1).map((technology) => (
+              <InlineCode
+                key={technology}
+                className={styles.techStackPill}
+              >
+                {technology}
+              </InlineCode>
+            ))}
+            <span className={styles.techStackFinalRow}>
+              <InlineCode className={styles.techStackPill}>
+                {home.techStack[home.techStack.length - 1]}
+              </InlineCode>
+            </span>
+          </div>
           <RevealFx translateY="12" delay={0.4}>
             <Button
               data-border="rounded"

@@ -7,6 +7,24 @@
   padding-inline: var(--responsive-space-l);
 }
 
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.techStack .techStackPill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.techStackFinalRow {
+  display: contents;
+}
+
 @media (min-width: 1024px) {
   .homePage {
     --home-section-height: calc(100svh - 7rem);
@@ -22,6 +40,14 @@
 @media (min-width: 1024px) and (max-width: 1099px) {
   .homePage {
     --home-section-height: calc(100svh - 6rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .techStackFinalRow {
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: center;
   }
 }
 

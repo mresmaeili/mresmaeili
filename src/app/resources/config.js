@@ -1,4 +1,6 @@
-const baseURL = "demo.app";
+const baseURL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https?:\/\//, "") ||
+  "mresmaeili.vercel.app";
 
 // Enable localization
 const i18n = false;
@@ -13,14 +15,13 @@ const routes = {
   "/": true,
   "/about": true,
   "/work": true,
-  "/blog": true,
-  "/gallery": true,
+  "/blog": false,
+  "/gallery": false,
 };
 
 // Enable password protection on selected routes
 // Set password in pages/api/authenticate.ts
 const protectedRoutes = {
-  //   "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
 };
 
 const effects = {
@@ -47,7 +48,7 @@ const display = {
 };
 
 const mailchimp = {
-  action: "https://url/subscribe/post?parameters",
+  action: "",
   effects: {
     gradient: true,
     dots: false,
