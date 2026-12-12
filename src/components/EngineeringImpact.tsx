@@ -238,9 +238,9 @@ export function EngineeringImpact({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#7f8995" />
-                <stop offset="54%" stopColor="#56616e" />
-                <stop offset="100%" stopColor="#333d49" />
+                <stop offset="0%" stopColor="#42464d" />
+                <stop offset="54%" stopColor="#22252a" />
+                <stop offset="100%" stopColor="#111316" />
               </linearGradient>
               <linearGradient
                 id="impactChipEdge"
@@ -261,14 +261,38 @@ export function EngineeringImpact({
                 />
               </linearGradient>
               <linearGradient
+                id="impactBezelFrame"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#42464d" />
+                <stop offset="52%" stopColor="#24272d" />
+                <stop offset="100%" stopColor="#101215" />
+              </linearGradient>
+              <linearGradient
+                id="impactBezelEdge"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#fff" stopOpacity=".16" />
+                <stop offset="48%" stopColor="#fff" stopOpacity=".035" />
+                <stop offset="52%" stopColor="#000" stopOpacity=".4" />
+                <stop offset="100%" stopColor="#000" stopOpacity=".65" />
+              </linearGradient>
+              <linearGradient
                 id="impactDieFill"
                 x1="0%"
                 y1="0%"
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#646f7d" />
-                <stop offset="100%" stopColor="#3e4956" />
+                <stop offset="0%" stopColor="#27272a" />
+                <stop offset="54%" stopColor="#16181c" />
+                <stop offset="100%" stopColor="#0d0f12" />
               </linearGradient>
               <linearGradient
                 id="impactHubSheen"
@@ -288,23 +312,26 @@ export function EngineeringImpact({
                 x2="0%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#64748b" />
+                <stop offset="0%" stopColor="#717983" />
+                <stop offset="55%" stopColor="#353b44" />
+                <stop offset="100%" stopColor="#1c2026" />
               </linearGradient>
               <pattern
                 id="impactChipTexture"
-                width="6"
+                width="8"
                 height="6"
                 patternUnits="userSpaceOnUse"
-                patternTransform="rotate(35)"
               >
                 <path
-                  d="M 0 0 V 6"
+                  d="M 0 1 H 8 M 2 4 H 6"
                   stroke="#fff"
                   strokeOpacity="1"
-                  strokeWidth=".5"
+                  strokeWidth=".4"
                 />
               </pattern>
+              <clipPath id="impactDieClip">
+                <polygon points="194,177 266,177 273,184 273,256 266,263 194,263 187,256 187,184" />
+              </clipPath>
               <filter
                 id="impactHubGlow"
                 x="-50%"
@@ -312,9 +339,25 @@ export function EngineeringImpact({
                 width="200%"
                 height="200%"
               >
-                <feGaussianBlur stdDeviation="1.25" result="blur" />
+                <feGaussianBlur
+                  in="SourceAlpha"
+                  stdDeviation="2.5"
+                  result="blur"
+                />
+                <feOffset in="blur" dx="0" dy="2" result="offsetBlur" />
+                <feFlood
+                  floodColor="#000"
+                  floodOpacity=".72"
+                  result="shadowColor"
+                />
+                <feComposite
+                  in="shadowColor"
+                  in2="offsetBlur"
+                  operator="in"
+                  result="shadow"
+                />
                 <feMerge>
-                  <feMergeNode in="blur" />
+                  <feMergeNode in="shadow" />
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
@@ -364,37 +407,34 @@ export function EngineeringImpact({
                 hoveredNode === "hub" ? styles.hubVisualActive : ""
               }`}
             >
-              <rect
-                x="178"
-                y="168"
-                width="104"
-                height="104"
-                rx="14"
+              <polygon
+                points="190,168 270,168 282,180 282,260 270,272 190,272 178,260 178,180"
                 fill="url(#impactChipPackage)"
                 stroke="url(#impactChipEdge)"
                 strokeOpacity="1"
-                strokeWidth="1"
+                strokeWidth="1.25"
                 filter="url(#impactHubGlow)"
               />
-              <rect
-                x="183"
-                y="173"
-                width="94"
-                height="94"
-                rx="10"
+              <polygon
+                points="190,173 270,173 277,180 277,260 270,267 190,267 183,260 183,180"
+                fill="url(#impactBezelFrame)"
+                stroke="url(#impactBezelEdge)"
+                strokeWidth="1.25"
+              />
+              <polygon
+                points="194,177 266,177 273,184 273,256 266,263 194,263 187,256 187,184"
                 fill="url(#impactDieFill)"
-                stroke="#000"
-                strokeOpacity=".42"
-                strokeWidth="1"
+                stroke="#090b0e"
+                strokeWidth="1.25"
               />
               <rect
-                x="183"
-                y="173"
-                width="94"
-                height="94"
-                rx="10"
+                x="187"
+                y="177"
+                width="86"
+                height="86"
                 fill="url(#impactChipTexture)"
-                opacity=".06"
+                clipPath="url(#impactDieClip)"
+                opacity=".12"
               />
               <path
                 d="M 198 169 H 262"
@@ -416,9 +456,32 @@ export function EngineeringImpact({
                 <path d="M 178 190 H 173 M 178 202 H 173 M 178 214 H 173 M 178 226 H 173 M 178 238 H 173 M 178 250 H 173" />
                 <path d="M 282 190 H 287 M 282 202 H 287 M 282 214 H 287 M 282 226 H 287 M 282 238 H 287 M 282 250 H 287" />
               </g>
+              <g
+                fill="none"
+                stroke="#c8a45d"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              >
+                <path d="M 200 163 V 164.5 M 212 163 V 164.5 M 224 163 V 164.5 M 236 163 V 164.5 M 248 163 V 164.5 M 260 163 V 164.5" />
+                <path d="M 200 277 V 275.5 M 212 277 V 275.5 M 224 277 V 275.5 M 236 277 V 275.5 M 248 277 V 275.5 M 260 277 V 275.5" />
+                <path d="M 173 190 H 174.5 M 173 202 H 174.5 M 173 214 H 174.5 M 173 226 H 174.5 M 173 238 H 174.5 M 173 250 H 174.5" />
+                <path d="M 287 190 H 285.5 M 287 202 H 285.5 M 287 214 H 285.5 M 287 226 H 285.5 M 287 238 H 285.5 M 287 250 H 285.5" />
+              </g>
+              <g
+                fill="none"
+                stroke="#d4af37"
+                strokeWidth=".65"
+                strokeLinecap="round"
+                opacity=".7"
+              >
+                <path d="M 200 163 V 164.5 M 212 163 V 164.5 M 224 163 V 164.5 M 236 163 V 164.5 M 248 163 V 164.5 M 260 163 V 164.5" />
+                <path d="M 200 277 V 275.5 M 212 277 V 275.5 M 224 277 V 275.5 M 236 277 V 275.5 M 248 277 V 275.5 M 260 277 V 275.5" />
+                <path d="M 173 190 H 174.5 M 173 202 H 174.5 M 173 214 H 174.5 M 173 226 H 174.5 M 173 238 H 174.5 M 173 250 H 174.5" />
+                <path d="M 287 190 H 285.5 M 287 202 H 285.5 M 287 214 H 285.5 M 287 226 H 285.5 M 287 238 H 285.5 M 287 250 H 285.5" />
+              </g>
               <g style={{ color: "#10b981" }}>
                 <path
-                  d="M 178 182 A 14 14 0 0 1 192 168"
+                  d="M 178 180 L 190 168"
                   fill="none"
                   stroke="currentColor"
                   className={`${styles.chipCorner} ${
@@ -428,7 +491,7 @@ export function EngineeringImpact({
               </g>
               <g style={{ color: "#06b6d4" }}>
                 <path
-                  d="M 268 168 A 14 14 0 0 1 282 182"
+                  d="M 270 168 L 282 180"
                   fill="none"
                   stroke="currentColor"
                   className={`${styles.chipCorner} ${
@@ -438,7 +501,7 @@ export function EngineeringImpact({
               </g>
               <g style={{ color: "#8b5cf6" }}>
                 <path
-                  d="M 178 258 A 14 14 0 0 0 192 272"
+                  d="M 178 260 L 190 272"
                   fill="none"
                   stroke="currentColor"
                   className={`${styles.chipCorner} ${
@@ -450,7 +513,7 @@ export function EngineeringImpact({
               </g>
               <g style={{ color: "#f59e0b" }}>
                 <path
-                  d="M 268 272 A 14 14 0 0 0 282 258"
+                  d="M 270 272 L 282 260"
                   fill="none"
                   stroke="currentColor"
                   className={`${styles.chipCorner} ${
