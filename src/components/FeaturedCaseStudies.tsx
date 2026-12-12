@@ -36,7 +36,7 @@ interface CaseStudy {
 
 const caseStudies: CaseStudy[] = [
   {
-    tabLabel: "[ 01 / M.Sc. Prototype ]",
+    tabLabel: "MERN Prototype",
     accentColor: "emerald",
     eyebrow: "MERN STACK • M.SC. RESEARCH",
     title: "Scalable Social Media Platform Prototype",
