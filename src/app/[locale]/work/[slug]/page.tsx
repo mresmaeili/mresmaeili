@@ -133,34 +133,32 @@ export default async function Project({ params }: WorkParams) {
 					prefixIcon="chevronLeft">
 					Projects
 				</Button>
-				<div className={styles.projectSpec}>
-					{post.metadata.subtitle ? (
-						<p className={styles.subtitle}>{post.metadata.subtitle}</p>
-					) : (
-						<span className={styles.subtitlePlaceholder} aria-hidden="true" />
-					)}
-					{post.metadata.githubUrl ? (
-						<a
-							className={styles.accessLink}
-							href={post.metadata.githubUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label="View Prototype Source (GitHub), opens in a new tab">
-							View Prototype Source (GitHub)
-							<span aria-hidden="true">↗</span>
-						</a>
-					) : post.metadata.accessLabel ? (
-						<span className={styles.accessLabel}>
-							{post.metadata.accessLabel}
-						</span>
-					) : (
-						<span className={styles.accessPlaceholder} aria-hidden="true" />
-					)}
-				</div>
 				<Heading
 					variant="display-strong-s">
 					{post.metadata.title}
 				</Heading>
+				{(post.metadata.githubUrl || post.metadata.accessLabel) && (
+					<div className={styles.projectSpec}>
+						{post.metadata.subtitle && (
+							<p className={styles.subtitle}>{post.metadata.subtitle}</p>
+						)}
+						{post.metadata.githubUrl ? (
+							<a
+								className={styles.accessLink}
+								href={post.metadata.githubUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="View Prototype Source (GitHub), opens in a new tab">
+								View Prototype Source (GitHub)
+								<span aria-hidden="true">↗</span>
+							</a>
+						) : (
+							<span className={styles.accessLabel}>
+								{post.metadata.accessLabel}
+							</span>
+						)}
+					</div>
+				)}
 			</Flex>
 			{post.metadata.preview === 'nextjs-portal' ? (
 				<NextjsPortalMockup />

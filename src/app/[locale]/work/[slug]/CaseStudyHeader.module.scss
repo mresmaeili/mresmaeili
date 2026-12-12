@@ -19,10 +19,6 @@
 	line-height: 1.4;
 }
 
-.subtitlePlaceholder {
-	flex: 1 1 auto;
-}
-
 .accessLink,
 .accessLabel {
 	display: inline-flex;
@@ -64,21 +60,9 @@
 	color: #94a3b8;
 }
 
-.accessPlaceholder {
-	width: 1px;
-}
-
 @media (max-width: 480px) {
 	.projectSpec {
 		align-items: flex-start;
 		flex-direction: column;
-	}
-
-	.subtitlePlaceholder {
-		display: none;
-	}
-
-	.accessPlaceholder {
-		display: none;
 	}
 }
