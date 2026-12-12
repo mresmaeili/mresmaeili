@@ -18,7 +18,9 @@ type Metadata = {
     summary: string;
     subtitle?: string;
     githubUrl?: string;
+    githubLabel?: string;
     accessLabel?: string;
+    provenanceNote?: string;
     image?: string;
     images: string[];
     team: Team[];
@@ -49,7 +51,9 @@ function readMDXFile(filePath: string) {
         summary: data.summary || '',
         ...(typeof data.subtitle === 'string' ? { subtitle: data.subtitle } : {}),
         ...(typeof data.githubUrl === 'string' ? { githubUrl: data.githubUrl } : {}),
+        ...(typeof data.githubLabel === 'string' ? { githubLabel: data.githubLabel } : {}),
         ...(typeof data.accessLabel === 'string' ? { accessLabel: data.accessLabel } : {}),
+        ...(typeof data.provenanceNote === 'string' ? { provenanceNote: data.provenanceNote } : {}),
         images: data.images || [],
         team: data.team || [],
     };

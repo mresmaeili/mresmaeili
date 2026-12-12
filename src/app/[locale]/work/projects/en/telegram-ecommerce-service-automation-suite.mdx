@@ -4,6 +4,9 @@ order: 3
 publishedAt: "2026-01-15"
 summary: "I built stateful Telegram automation with Node.js, Telegraf, and MongoDB, including automated onboarding, wallets, referrals, and in-chat admin panels deployed on Oracle Cloud."
 accessLabel: "Private Production System"
+githubUrl: "https://github.com/mresmaeili/telegraf-stateful-commerce-engine"
+githubLabel: "View Architecture Template (GitHub)"
+provenanceNote: "Public repository contains a sanitized, domain-neutral architecture template extracted from the private production system."
 images:
   - "/images/projects/telegram-ecommerce-service-automation-suite/telegram-automation-suite.webp"
 
@@ -18,15 +21,16 @@ team:
 
 ## Overview
 
-I built a stateful Telegram automation platform with Node.js, Telegraf, and MongoDB to manage customer workflows through persistent conversational sessions.
+Engineered a stateful Telegram commerce and automation platform using Node.js, Telegraf, and MongoDB to run end-to-end customer workflows, automated fulfillment, and operations inside persistent chat sessions.
 
-## Key Features
+## Key Features & Architecture
 
-- **Customer onboarding**: I automated guided onboarding flows and persisted user state in MongoDB.
-- **Wallet and balance management**: I implemented in-chat balance and wallet workflows.
-- **Referral tracking**: I built persistent referral tracking into the bot experience.
-- **Admin controls**: I added in-chat admin panels for operational tasks.
+- **Layered Event Architecture:** Structured as `Telegram API -> Middleware -> Handlers -> Services & Delivery Worker -> MongoDB`, backed by configurable Mongoose connection pooling and timeout controls.
+- **Stateful Onboarding & Sessions:** Automated guided onboarding flows with per-user session state persisted in MongoDB.
+- **Wallet Ledger & Retention Engine:** Built user balance and transaction ledgers alongside referral milestones and daily reward mechanics.
+- **Automated Fulfillment Worker:** Implemented a scheduled background delivery worker for automated digital-product fulfillment and delivery tracking.
+- **Role-Gated Admin Panel:** Scoped in-chat operational controls via admin user/group authorization for managing plans, inventory, payment settings, and support.
 
 ## Infrastructure
 
-I containerized the platform with Docker and deployed it to Oracle Cloud (OCI) through automated GitHub Actions CI/CD pipelines.
+Containerized with Docker and deployed to Oracle Cloud Infrastructure (OCI) through automated GitHub Actions CI/CD pipelines. The public template includes the Dockerfile, Docker Compose configuration, and a GitHub Actions CI check validating dependencies, syntax (`node --check`), and container builds.
