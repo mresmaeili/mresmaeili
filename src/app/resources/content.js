@@ -194,22 +194,22 @@ const about = {
         images: [],
       },
       {
-        title: "Backend &amp; Automation",
+        title: "Backend & Automation",
         description: <>Node.js, Express, MongoDB (Mongoose), Redis, MySQL, PHP, REST APIs, OAuth, JWT, Telegraf.</>,
         images: [],
       },
       {
-        title: "AI-Native Engineering &amp; Evaluation",
+        title: "AI-Native Engineering & Evaluation",
         description: <>Claude Code, Cursor, GitHub Copilot, CLI Coding Agents, LLM Prompt &amp; Code Rubric Evaluation.</>,
         images: [],
       },
       {
-        title: "Cloud, DevOps &amp; Tooling",
+        title: "Cloud, DevOps & Tooling",
         description: <>Docker, GitHub Actions (CI/CD), Oracle Cloud (OCI), Vercel, Git, GitLab, Webpack, NPM, Plesk, cPanel, WP Engine.</>,
         images: [],
       },
       {
-        title: "Web Architecture &amp; Performance",
+        title: "Web Architecture & Performance",
         description: <>Headless CMS Integrations, Core Web Vitals Optimization, Technical SEO, Schema Markup, Google Tag Manager &amp; Analytics, WordPress (CPT/ACF, WooCommerce).</>,
         images: [],
       },
