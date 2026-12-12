@@ -1,13 +1,15 @@
 "use client";
 
 import { AvatarGroup, Flex, Heading, RevealFx, SmartImage, SmartLink, Text } from "@/once-ui/components";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useTranslations } from 'next-intl';
 
 interface ProjectCardProps {
     href: string;
     images: string[];
     title: string;
+    subtitle?: string;
+    preview?: ReactNode;
     content: string;
     description: string;
     avatars: { src: string }[];
@@ -17,6 +19,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     href,
     images = [],
     title,
+    subtitle,
+    preview,
     content,
     description,
     avatars
@@ -57,7 +61,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <Flex
             fillWidth gap="m"
             direction="column">
-            {images.length > 0 && (
+            {preview ? (
+                <Flex style={{ width: '100%' }}>
+                    {preview}
+                </Flex>
+            ) : images.length > 0 && (
                 <Flex onClick={handleImageClick}>
                     <RevealFx
                         style={{width: '100%'}}
@@ -108,13 +116,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 fillWidth paddingX="l" paddingTop="xs" paddingBottom="m" gap="l">
                 {title && (
                     <Flex
-                        flex={5}>
+                        flex={5}
+                        direction="column"
+                        gap="s">
                         <Heading
                             as="h2"
                             wrap="balance"
                             variant="display-strong-xs">
                             {title}
                         </Heading>
+                        {subtitle && (
+                            <Text
+                                variant="body-default-s"
+                                onBackground="neutral-weak">
+                                {subtitle}
+                            </Text>
+                        )}
                     </Flex>
                 )}
                 {(avatars?.length > 0 || description?.trim() || content?.trim()) && (

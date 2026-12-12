@@ -47,7 +47,10 @@ const createI18nContent = (t) => {
   const home = {
     label: t("home.label"),
     title: t("home.title", { name: person.name, role: person.role }),
-    description: t("home.description", { name: person.name, role: person.role }),
+    description: t("home.description", {
+      name: person.name,
+      role: person.role,
+    }),
     headline: <>Forward Deployed &amp; Full-Stack Software Engineer</>,
     subline: (
       <>
@@ -61,7 +64,8 @@ const createI18nContent = (t) => {
         <InlineCode>TypeScript</InlineCode> <InlineCode>Node.js</InlineCode>{" "}
         <InlineCode>Next.js</InlineCode> <InlineCode>Tailwind CSS</InlineCode>{" "}
         <InlineCode>MongoDB</InlineCode> <InlineCode>MySQL</InlineCode>{" "}
-        <InlineCode>Redis</InlineCode> <InlineCode>Docker</InlineCode>{" "}
+        <br />
+        <InlineCode>Git</InlineCode> <InlineCode>Docker</InlineCode>{" "}
         <InlineCode>Headless CMS</InlineCode>{" "}
         <InlineCode>AI-Native Workflows</InlineCode>
       </>

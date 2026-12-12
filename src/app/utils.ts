@@ -11,9 +11,14 @@ type Team = {
 
 type Metadata = {
     title: string;
+    seoTitle?: string;
+    preview?: 'nextjs-portal';
     publishedAt: string;
     order?: number;
     summary: string;
+    subtitle?: string;
+    githubUrl?: string;
+    accessLabel?: string;
     image?: string;
     images: string[];
     team: Team[];
@@ -37,9 +42,14 @@ function readMDXFile(filePath: string) {
 
     const metadata: Metadata = {
         title: data.title || '',
+        ...(typeof data.seoTitle === 'string' ? { seoTitle: data.seoTitle } : {}),
+        ...(data.preview === 'nextjs-portal' ? { preview: data.preview } : {}),
         publishedAt: data.publishedAt,
         ...(typeof data.order === 'number' ? { order: data.order } : {}),
         summary: data.summary || '',
+        ...(typeof data.subtitle === 'string' ? { subtitle: data.subtitle } : {}),
+        ...(typeof data.githubUrl === 'string' ? { githubUrl: data.githubUrl } : {}),
+        ...(typeof data.accessLabel === 'string' ? { accessLabel: data.accessLabel } : {}),
         images: data.images || [],
         team: data.team || [],
     };

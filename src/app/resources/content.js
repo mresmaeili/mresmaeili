@@ -64,7 +64,8 @@ const home = {
       <InlineCode>Tailwind CSS</InlineCode>{" "}
       <InlineCode>MongoDB</InlineCode>{" "}
       <InlineCode>MySQL</InlineCode>{" "}
-      <InlineCode>Redis</InlineCode>{" "}
+      <br />
+      <InlineCode>Git</InlineCode>{" "}
       <InlineCode>Docker</InlineCode>{" "}
       <InlineCode>Headless CMS</InlineCode>{" "}
       <InlineCode>AI-Native Workflows</InlineCode>

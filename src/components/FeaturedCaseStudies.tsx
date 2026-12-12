@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 
+import { NextjsPortalMockup } from "./NextjsPortalMockup";
 import styles from "./FeaturedCaseStudies.module.scss";
 
 type TabIndex = 0 | 1 | 2;
@@ -35,10 +36,10 @@ interface CaseStudy {
 
 const caseStudies: CaseStudy[] = [
   {
-    tabLabel: "M.Sc. Project",
+    tabLabel: "[ 01 / M.Sc. Prototype ]",
     accentColor: "emerald",
-    eyebrow: "MERN STACK • M.SC. COMPUTER ENGINEERING",
-    title: "Scalable Social Media Platform",
+    eyebrow: "MERN STACK • M.SC. RESEARCH",
+    title: "Scalable Social Media Platform Prototype",
     metrics: [
       { value: "-71%", label: "Read latency", variant: "emerald" },
       { value: "10x", label: "Throughput", variant: "cyan" },
@@ -73,15 +74,7 @@ const caseStudies: CaseStudy[] = [
       "Decoupled Next.js and Headless CMS platforms deliver fast multilingual experiences for two award websites.",
     tags: ["Next.js", "Headless CMS", "Tailwind CSS", "i18next"],
     link: "multi-language-nextjs-14-web-app-khalifa-international-award",
-    renderVisual: () => (
-      <Image
-        src="/images/projects/multi-language-nextjs-14-web-app-khalifa-international-award/khalifa-international-award-multilingual-nextjs-01.jpg"
-        alt="Multilingual Khalifa International Award website in English and Arabic"
-        fill
-        sizes="(min-width: 1024px) 55vw, 100vw"
-        className={styles.visualImage}
-      />
-    ),
+    renderVisual: () => <NextjsPortalMockup />,
   },
   {
     tabLabel: "Telegram Automation",
@@ -146,9 +139,6 @@ export function FeaturedCaseStudies({ locale }: { locale: string }) {
         <h2 id="featured-case-studies" className={styles.heading}>
           Featured Case Studies
         </h2>
-        <Link className={styles.viewAll} href={`/${locale}/work`}>
-          View all projects <span aria-hidden="true">→</span>
-        </Link>
       </header>
 
       <div

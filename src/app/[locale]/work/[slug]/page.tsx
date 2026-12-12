@@ -5,6 +5,8 @@ import { AvatarGroup, Button, Flex, Heading, SmartImage, Text } from '@/once-ui/
 import { baseURL, renderContent } from '@/app/resources';
 import { routing } from '@/i18n/routing';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import styles from './CaseStudyHeader.module.scss';
+import { NextjsPortalMockup } from '@/components/NextjsPortalMockup';
 
 interface WorkParams {
     params: Promise<{
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: WorkParams) {
 
 	let {
 		title,
+		seoTitle,
 		publishedAt: publishedTime,
 		summary: description,
 		images,
@@ -52,12 +55,12 @@ export async function generateMetadata({ params }: WorkParams) {
 		: `https://${baseURL}/og?title=${title}`;
 
 	return {
-		title,
+		title: seoTitle ?? title,
 		description,
 		images,
 		team,
 		openGraph: {
-			title,
+			title: seoTitle ?? title,
 			description,
 			type: 'article',
 			publishedTime,
@@ -130,12 +133,38 @@ export default async function Project({ params }: WorkParams) {
 					prefixIcon="chevronLeft">
 					Projects
 				</Button>
+				<div className={styles.projectSpec}>
+					{post.metadata.subtitle ? (
+						<p className={styles.subtitle}>{post.metadata.subtitle}</p>
+					) : (
+						<span className={styles.subtitlePlaceholder} aria-hidden="true" />
+					)}
+					{post.metadata.githubUrl ? (
+						<a
+							className={styles.accessLink}
+							href={post.metadata.githubUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="View Prototype Source (GitHub), opens in a new tab">
+							View Prototype Source (GitHub)
+							<span aria-hidden="true">↗</span>
+						</a>
+					) : post.metadata.accessLabel ? (
+						<span className={styles.accessLabel}>
+							{post.metadata.accessLabel}
+						</span>
+					) : (
+						<span className={styles.accessPlaceholder} aria-hidden="true" />
+					)}
+				</div>
 				<Heading
 					variant="display-strong-s">
 					{post.metadata.title}
 				</Heading>
 			</Flex>
-			{post.metadata.images.length > 0 && (
+			{post.metadata.preview === 'nextjs-portal' ? (
+				<NextjsPortalMockup />
+			) : post.metadata.images.length > 0 && (
 				<SmartImage
 					aspectRatio="16 / 9"
 					radius="m"

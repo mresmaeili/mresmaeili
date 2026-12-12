@@ -2,6 +2,7 @@ import { getPosts } from '@/app/utils';
 import { Flex } from '@/once-ui/components';
 
 import { ProjectCard } from '@/components';
+import { NextjsPortalMockup } from '@/components/NextjsPortalMockup';
 
 interface ProjectsProps {
     range?: [number, number?];
@@ -46,6 +47,8 @@ export function Projects({ range, locale }: ProjectsProps) {
                     href={`work/${post.slug}`}
                     images={post.metadata.images}
                     title={post.metadata.title}
+                    subtitle={post.metadata.subtitle}
+                    preview={post.metadata.preview === 'nextjs-portal' ? <NextjsPortalMockup /> : undefined}
                     description={post.metadata.summary}
                     content={post.content}
                     avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}/>
