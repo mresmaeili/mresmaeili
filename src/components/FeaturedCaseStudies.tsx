@@ -134,7 +134,11 @@ export function FeaturedCaseStudies({ locale }: { locale: string }) {
   };
 
   return (
-    <section className={styles.section} aria-labelledby="featured-case-studies">
+    <section
+      id="featured-work"
+      className={styles.section}
+      aria-labelledby="featured-case-studies"
+    >
       <header className={styles.header}>
         <h2 id="featured-case-studies" className={styles.heading}>
           Featured Case Studies

@@ -94,6 +94,8 @@ export default async function Home({
         }}
       />
       <Flex
+        as="section"
+        id="hero"
         fillWidth
         direction="column"
         paddingY="l"

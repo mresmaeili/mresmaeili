@@ -187,6 +187,7 @@ export function EngineeringImpact({
   return (
     <Flex
       as="section"
+      id="impact"
       fillWidth
       direction="column"
       gap="m"
@@ -237,9 +238,9 @@ export function EngineeringImpact({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#adb7c2" />
-                <stop offset="54%" stopColor="#727c89" />
-                <stop offset="100%" stopColor="#424c58" />
+                <stop offset="0%" stopColor="#7f8995" />
+                <stop offset="54%" stopColor="#56616e" />
+                <stop offset="100%" stopColor="#333d49" />
               </linearGradient>
               <linearGradient
                 id="impactChipEdge"
@@ -266,8 +267,8 @@ export function EngineeringImpact({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#9aa5b2" />
-                <stop offset="100%" stopColor="#707b89" />
+                <stop offset="0%" stopColor="#646f7d" />
+                <stop offset="100%" stopColor="#3e4956" />
               </linearGradient>
               <linearGradient
                 id="impactHubSheen"

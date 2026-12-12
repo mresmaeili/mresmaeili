@@ -2,6 +2,7 @@
   min-width: 0;
   padding-inline: var(--responsive-space-l);
   padding-bottom: 6rem;
+  scroll-margin-top: 5rem;
 }
 
 .desktopLayout {
@@ -238,7 +239,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  color: #171d26;
+  color: #e2e8f0;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -246,9 +247,7 @@
   padding-inline: 8px;
   text-align: center;
   transform: translate(-50%, -50%);
-  text-shadow:
-    0 -1px 1px rgba(0, 0, 0, 0.82),
-    1px 1px 0 rgba(255, 255, 255, 0.36);
+  text-shadow: 0 0px 1px #000000d1, 1px 1px #ffffff5c;
   transition:
     color 300ms ease-out,
     filter 300ms ease-out,
@@ -256,11 +255,9 @@
 }
 
 .hubLabelActive {
-  color: #202833;
+  color: #f1f5f9;
   filter: drop-shadow(0 0 1px rgba(226, 232, 240, 0.16));
-  text-shadow:
-    0 -1px 1px rgba(0, 0, 0, 0.84),
-    1px 1px 0 rgba(255, 255, 255, 0.44);
+  text-shadow: 0 0px 1px #000000d1, 1px 1px #ffffff5c;
 }
 
 .hubLabel span {
