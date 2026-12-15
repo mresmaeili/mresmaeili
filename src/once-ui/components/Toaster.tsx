@@ -19,6 +19,10 @@ interface ToasterProps {
 const Toaster: React.FC<ToasterProps> = ({
     toasts,
     removeToast }) => {
+    if (typeof document === 'undefined') {
+        return null;
+    }
+
     return createPortal(
         <Flex
             zIndex={11}

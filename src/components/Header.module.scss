@@ -3,6 +3,12 @@
     top: 0;
 }
 
+.clock {
+    display: inline-block;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
 @media (--s) {
     .position {
         top: auto;

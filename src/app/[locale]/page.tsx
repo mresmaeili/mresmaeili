@@ -1,19 +1,7 @@
-import React from "react";
-
-import {
-  Heading,
-  Flex,
-  Text,
-  Button,
-  Avatar,
-  RevealFx,
-  InlineCode,
-} from "@/once-ui/components";
-import { baseURL, routes, renderContent } from "@/app/resources";
-import { Mailchimp } from "@/components";
-import { Posts } from "@/components/blog/Posts";
-import { FeaturedCaseStudies } from "@/components/FeaturedCaseStudies";
-import { EngineeringImpact } from "@/components/EngineeringImpact";
+import { Avatar, Button, RevealFx } from "@/once-ui/components";
+import inlineCodeStyles from "@/once-ui/components/InlineCode.module.scss";
+import { baseURL, renderContent } from "@/app/resources";
+import { DeferredHomepageSections } from "@/components/DeferredHomepageSections";
 import { getLocalePathname } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -63,14 +51,15 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const { home, about, person, newsletter } = renderContent(t);
+  const { home, about, person } = renderContent(t);
   return (
-    <Flex
-      maxWidth="m"
-      fillWidth
-      direction="column"
-      alignItems="center"
-      className={styles.homePage}
+    <div
+      className={`flex flex-column ${styles.homePage}`}
+      style={{
+        width: "100%",
+        maxWidth: "var(--responsive-width-m)",
+        alignItems: "center",
+      }}
     >
       <script
         type="application/ld+json"
@@ -94,39 +83,42 @@ export default async function Home({
           }),
         }}
       />
-      <Flex
-        as="section"
+      <section
         id="hero"
-        fillWidth
-        direction="column"
-        paddingY="l"
-        gap="m"
-        className={styles.heroSection}
+        className={`flex flex-column py-l g-m ${styles.heroSection}`}
+        style={{ width: "100%" }}
       >
-        <Flex direction="column" fillWidth maxWidth="s" gap="m">
-          <Heading wrap="balance" variant="display-strong-l">
+        <div
+          className="flex flex-column g-m"
+          style={{ width: "100%", maxWidth: "var(--responsive-width-s)" }}
+        >
+          <h1
+            className="font-display-strong-l neutral-on-background-strong"
+            style={{ textWrap: "balance" }}
+          >
             {home.headline}
-          </Heading>
-          <Text
-            wrap="balance"
-            onBackground="neutral-weak"
-            variant="body-default-l"
+          </h1>
+          <span
+            className="font-body-default-l neutral-on-background-weak"
+            style={{ textWrap: "balance" }}
           >
             {home.subline}
-          </Text>
+          </span>
           <div className={styles.techStack}>
             {home.techStack.slice(0, -1).map((technology) => (
-              <InlineCode
+              <span
                 key={technology}
-                className={styles.techStackPill}
+                className={`${inlineCodeStyles.inlineCode} ${styles.techStackPill}`}
               >
                 {technology}
-              </InlineCode>
+              </span>
             ))}
             <span className={styles.techStackFinalRow}>
-              <InlineCode className={styles.techStackPill}>
+              <span
+                className={`${inlineCodeStyles.inlineCode} ${styles.techStackPill}`}
+              >
                 {home.techStack[home.techStack.length - 1]}
-              </InlineCode>
+              </span>
             </span>
           </div>
           <RevealFx translateY="12" delay={0.4}>
@@ -138,7 +130,7 @@ export default async function Home({
               suffixIcon="chevronRight"
               size="m"
             >
-              <Flex gap="8" alignItems="center">
+              <div className="flex g-8" style={{ alignItems: "center" }}>
                 {about.avatar.display && (
                   <Avatar
                     style={{ marginLeft: "-0.75rem", marginRight: "0.25rem" }}
@@ -147,24 +139,16 @@ export default async function Home({
                   />
                 )}
                 {t("about.title")}
-              </Flex>
+              </div>
             </Button>
           </RevealFx>
-        </Flex>
-      </Flex>
-      <EngineeringImpact
-        title={home.impact.title}
-        subtitle={home.impact.subtitle}
+        </div>
+      </section>
+      <DeferredHomepageSections
+        impactTitle={home.impact.title}
+        impactSubtitle={home.impact.subtitle}
+        locale={locale}
       />
-      <FeaturedCaseStudies locale={locale} />
-      {/* {routes["/blog"] && (
-        <Flex fillWidth paddingX="20">
-          <Posts range={[1, 2]} columns="2" locale={locale} />
-        </Flex>
-      )} */}
-      {/* { newsletter.display &&
-				<Mailchimp newsletter={newsletter} />
-			} */}
-    </Flex>
+    </div>
   );
 }

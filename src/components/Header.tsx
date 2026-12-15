@@ -45,7 +45,14 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({
     return () => clearInterval(intervalId);
   }, [timeZone, locale]);
 
-  return <>{currentTime}</>;
+  return (
+    <span
+      className={styles.clock}
+      style={{ visibility: currentTime ? "visible" : "hidden" }}
+    >
+      {currentTime || "00:00:00"}
+    </span>
+  );
 };
 
 export default TimeDisplay;

@@ -55,9 +55,8 @@ const caseStudies: CaseStudy[] = [
         src="/images/projects/scalable-social-media-platform/mern-scalable-architecture.webp"
         alt="System architecture showing a load balancer, Node.js workers, Redis, MongoDB, and latency comparison"
         fill
-        sizes="(min-width: 1024px) 55vw, 100vw"
+        sizes="(min-width: 1024px) 465px, 100vw"
         className={styles.visualImage}
-        priority
       />
     ),
   },
@@ -96,7 +95,7 @@ const caseStudies: CaseStudy[] = [
         src="/images/projects/telegram-ecommerce-service-automation-suite/telegram-automation-suite.webp"
         alt="Telegram automation ecosystem with a mobile bot interface, service terminal, and cloud pipeline"
         fill
-        sizes="(min-width: 1024px) 55vw, 100vw"
+        sizes="(min-width: 1024px) 465px, 100vw"
         className={styles.visualImage}
       />
     ),
