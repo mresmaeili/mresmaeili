@@ -21,7 +21,10 @@ interface CommonProps {
 }
 
 export type ButtonProps = CommonProps & React.ButtonHTMLAttributes<HTMLButtonElement>;
-export type AnchorProps = CommonProps & React.AnchorHTMLAttributes<HTMLAnchorElement>;
+export type AnchorProps = CommonProps &
+    React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+        prefetch?: boolean | null;
+    };
 
 const isExternalLink = (url: string) => /^https?:\/\//.test(url);
 

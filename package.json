@@ -4,6 +4,12 @@
 	"engines": {
 		"node": "26.x"
 	},
+	"browserslist": [
+		"Chrome >= 111",
+		"Edge >= 111",
+		"Firefox >= 113",
+		"Safari >= 16.4"
+	],
 	"scripts": {
 		"dev": "next dev",
 		"export": "next export",

@@ -23,7 +23,10 @@ interface CommonProps {
 }
 
 type ButtonProps = CommonProps & ButtonHTMLAttributes<HTMLButtonElement>;
-type AnchorProps = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement>;
+type AnchorProps = CommonProps &
+    AnchorHTMLAttributes<HTMLAnchorElement> & {
+        prefetch?: boolean | null;
+    };
 
 const isExternalLink = (url: string) => /^https?:\/\//.test(url);
 
@@ -71,8 +74,8 @@ const ToggleButton = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPro
     const commonProps = {
         className: `${styles.button} ${selected ? styles.selected : ''} ${styles[size]} ${styles[align]} ${styles[width]} ${className || ''}`,
         style: { ...style, textDecoration: 'none' },
-        'aria-pressed': selected,
-        tabIndex: 0,
+        'aria-pressed': href ? undefined : selected,
+        'aria-current': href && selected ? 'page' as const : undefined,
     };
 
     if (href) {

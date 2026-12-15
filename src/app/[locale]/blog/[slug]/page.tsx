@@ -5,7 +5,7 @@ import { Avatar, Button, Flex, Heading, Text } from '@/once-ui/components'
 
 import { baseURL, renderContent } from '@/app/resources'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { routing } from '@/i18n/routing';
+import { getLocalePathname, routing } from '@/i18n/routing';
 
 interface BlogParams {
     params: Promise<{
@@ -114,7 +114,8 @@ export default async function Blog({ params }: BlogParams) {
 				}}
 			/>
 			<Button
-				href={`/${locale}/blog`}
+				href={getLocalePathname(locale, '/blog')}
+				prefetch={false}
 				variant="tertiary"
 				size="s"
 				prefixIcon="chevronLeft">

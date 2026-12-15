@@ -75,7 +75,6 @@ const RevealFx = forwardRef<HTMLSpanElement, RevealFxProps>(({
 	return (
 		<span
 			ref={ref}
-			aria-hidden="true"
 			style={revealStyle}
 			className={combinedClassName}
 			{...rest}>

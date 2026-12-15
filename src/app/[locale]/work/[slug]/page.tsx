@@ -3,7 +3,7 @@ import { CustomMDX } from '@/components/mdx'
 import { formatDate, getPosts } from '@/app/utils'
 import { AvatarGroup, Button, Flex, Heading, SmartImage, Text } from '@/once-ui/components'
 import { baseURL, renderContent } from '@/app/resources';
-import { routing } from '@/i18n/routing';
+import { getLocalePathname, routing } from '@/i18n/routing';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import styles from './CaseStudyHeader.module.scss';
 import { NextjsPortalMockup } from '@/components/NextjsPortalMockup';
@@ -127,7 +127,8 @@ export default async function Project({ params }: WorkParams) {
 				fillWidth maxWidth="xs" gap="16"
 				direction="column">
 				<Button
-					href={`/${locale}/work`}
+					href={getLocalePathname(locale, '/work')}
+					prefetch={false}
 					variant="tertiary"
 					size="s"
 					prefixIcon="chevronLeft">

@@ -8,7 +8,7 @@ import styles from "@/components/Header.module.scss";
 
 import { routes, display } from "@/app/resources";
 
-import { routing } from "@/i18n/routing";
+import { getLocalePathname, routing } from "@/i18n/routing";
 import { Locale, usePathname, useRouter } from "@/i18n/routing";
 import { renderContent } from "@/app/resources";
 import { useTranslations } from "next-intl";
@@ -55,6 +55,10 @@ export const Header = () => {
   const [isPending, startTransition] = useTransition();
   const pathname = usePathname() ?? "";
   const params = useParams();
+  const routeLocale =
+    typeof params?.locale === "string"
+      ? params.locale
+      : params?.locale?.[0] ?? routing.defaultLocale;
 
   function handleLanguageChange(locale: string) {
     const nextLocale = locale as Locale;
@@ -98,8 +102,10 @@ export const Header = () => {
             {routes["/"] && (
               <ToggleButton
                 prefixIcon="home"
-                href={`/${params?.locale}`}
+                href={getLocalePathname(routeLocale, "/")}
+                prefetch={false}
                 selected={pathname === "/"}
+                aria-label="Home"
               >
                 <Flex paddingX="2" hide="s">
                   {home.label}
@@ -109,8 +115,10 @@ export const Header = () => {
             {routes["/about"] && (
               <ToggleButton
                 prefixIcon="person"
-                href={`/${params?.locale}/about`}
+                href={getLocalePathname(routeLocale, "/about")}
+                prefetch={false}
                 selected={pathname === "/about"}
+                aria-label="About"
               >
                 <Flex paddingX="2" hide="s">
                   {about.label}
@@ -120,8 +128,10 @@ export const Header = () => {
             {routes["/work"] && (
               <ToggleButton
                 prefixIcon="grid"
-                href={`/${params?.locale}/work`}
+                href={getLocalePathname(routeLocale, "/work")}
+                prefetch={false}
                 selected={pathname.startsWith("/work")}
+                aria-label="Work"
               >
                 <Flex paddingX="2" hide="s">
                   {work.label}
@@ -131,7 +141,7 @@ export const Header = () => {
             {/* { routes['/blog'] && (
                             <ToggleButton
                                 prefixIcon="book"
-                                href={`/${params?.locale}/blog`}
+                                href={getLocalePathname(routeLocale, "/blog")}
                                 selected={pathname.startsWith('/blog')}>
                                 <Flex paddingX="2" hide="s">{blog.label}</Flex>
                             </ToggleButton>
@@ -139,7 +149,7 @@ export const Header = () => {
             {/* {routes["/gallery"] && (
               <ToggleButton
                 prefixIcon="gallery"
-                href={`/${params?.locale}/gallery`}
+                href={getLocalePathname(routeLocale, "/gallery")}
                 selected={pathname.startsWith("/gallery")}
               >
                 <Flex paddingX="2" hide="s">

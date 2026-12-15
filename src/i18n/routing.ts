@@ -10,6 +10,14 @@ export const routing = defineRouting({
   // Won't display `defaultLocale` in routes
   localePrefix: 'as-needed'
 });
+
+export function getLocalePathname(locale: string, pathname: string) {
+  if (locale === routing.defaultLocale) {
+    return pathname;
+  }
+
+  return pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
+}
  
 export type Locale = (typeof routing.locales)[number];
 

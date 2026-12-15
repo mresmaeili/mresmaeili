@@ -14,6 +14,7 @@ import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { FeaturedCaseStudies } from "@/components/FeaturedCaseStudies";
 import { EngineeringImpact } from "@/components/EngineeringImpact";
+import { getLocalePathname } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import styles from "./page.module.scss";
@@ -103,20 +104,16 @@ export default async function Home({
         className={styles.heroSection}
       >
         <Flex direction="column" fillWidth maxWidth="s" gap="m">
-          <RevealFx translateY="4">
-            <Heading wrap="balance" variant="display-strong-l">
-              {home.headline}
-            </Heading>
-          </RevealFx>
-          <RevealFx translateY="8" delay={0.2}>
-            <Text
-              wrap="balance"
-              onBackground="neutral-weak"
-              variant="body-default-l"
-            >
-              {home.subline}
-            </Text>
-          </RevealFx>
+          <Heading wrap="balance" variant="display-strong-l">
+            {home.headline}
+          </Heading>
+          <Text
+            wrap="balance"
+            onBackground="neutral-weak"
+            variant="body-default-l"
+          >
+            {home.subline}
+          </Text>
           <div className={styles.techStack}>
             {home.techStack.slice(0, -1).map((technology) => (
               <InlineCode
@@ -135,7 +132,8 @@ export default async function Home({
           <RevealFx translateY="12" delay={0.4}>
             <Button
               data-border="rounded"
-              href={`/${locale}/about`}
+              href={getLocalePathname(locale, "/about")}
+              prefetch={false}
               variant="tertiary"
               suffixIcon="chevronRight"
               size="m"

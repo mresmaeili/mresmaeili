@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 
+import { getLocalePathname } from "@/i18n/routing";
 import { NextjsPortalMockup } from "./NextjsPortalMockup";
 import styles from "./FeaturedCaseStudies.module.scss";
 
@@ -225,7 +226,11 @@ export function FeaturedCaseStudies({ locale }: { locale: string }) {
 
           <Link
             className={styles.readCaseStudy}
-            href={`/${locale}/work/${activeCaseStudy.link}`}
+            href={getLocalePathname(
+              locale,
+              `/work/${activeCaseStudy.link}`,
+            )}
+            prefetch={false}
           >
             Read Case Study <span aria-hidden="true">→</span>
           </Link>
