@@ -1,10 +1,6 @@
-"use client";
-
 import dynamic from "next/dynamic";
+import { EngineeringImpact } from "./EngineeringImpact";
 
-const EngineeringImpact = dynamic(() =>
-  import("./EngineeringImpact").then((module) => module.EngineeringImpact),
-);
 const FeaturedCaseStudies = dynamic(() =>
   import("./FeaturedCaseStudies").then((module) => module.FeaturedCaseStudies),
 );

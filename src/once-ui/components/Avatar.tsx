@@ -2,7 +2,12 @@
 
 import React, { forwardRef } from 'react';
 
-import { Skeleton, Icon, Text, StatusIndicator, Flex, SmartImage } from '.';
+import { Flex } from './Flex';
+import { Icon } from './Icon';
+import { Skeleton } from './Skeleton';
+import { SmartImage } from './SmartImage';
+import { StatusIndicator } from './StatusIndicator';
+import { Text } from './Text';
 import styles from './Avatar.module.scss';
 
 interface AvatarProps {

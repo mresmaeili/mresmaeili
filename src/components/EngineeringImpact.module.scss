@@ -86,18 +86,6 @@
   transition: filter 300ms ease-out;
 }
 
-.stageRingActive {
-  filter: drop-shadow(
-    0 0 4px color-mix(in srgb, currentColor 42%, transparent)
-  );
-}
-
-.stageRingHubActive {
-  filter: drop-shadow(
-    0 0 2px color-mix(in srgb, currentColor 25%, transparent)
-  );
-}
-
 .radialSvg {
   display: block;
   width: 100%;
@@ -126,13 +114,8 @@
   );
 }
 
-.stageRingActive .radialBorder,
-.mobileNodeActive .radialBorder {
+.mobileNode:hover .radialBorder {
   stroke-opacity: 0.96;
-}
-
-.stageRingHubActive .radialBorder {
-  stroke-opacity: 0.9;
 }
 
 .metric,
@@ -159,10 +142,6 @@
   transition: filter 300ms ease-out;
 }
 
-.hubVisualActive {
-  filter: drop-shadow(0 0 2px rgba(203, 213, 225, 0.18));
-}
-
 .chipCorner {
   stroke-width: 2.2px;
   stroke-linecap: round;
@@ -170,20 +149,6 @@
   transition:
     opacity 300ms ease-out,
     filter 300ms ease-out;
-}
-
-.chipCornerActive {
-  opacity: 0.52;
-  filter: drop-shadow(
-    0 0 1px color-mix(in srgb, currentColor 28%, transparent)
-  );
-}
-
-.hubVisualActive .chipCorner {
-  opacity: 0.3;
-  filter: drop-shadow(
-    0 0 1px color-mix(in srgb, currentColor 18%, transparent)
-  );
 }
 
 .primaryTrace,
@@ -214,20 +179,6 @@
   opacity: 0.64;
 }
 
-.traceActive {
-  opacity: 0.92;
-  filter: drop-shadow(
-    0 0 3px color-mix(in srgb, currentColor 42%, transparent)
-  );
-}
-
-.traceHubActive {
-  opacity: 0.72;
-  filter: drop-shadow(
-    0 0 2px color-mix(in srgb, currentColor 25%, transparent)
-  );
-}
-
 .hubLabel {
   position: absolute;
   z-index: 3;
@@ -253,12 +204,6 @@
     color 300ms ease-out,
     filter 300ms ease-out,
     text-shadow 300ms ease-out;
-}
-
-.hubLabelActive {
-  color: #f4f4f5;
-  filter: drop-shadow(0 0 1px rgba(226, 232, 240, 0.16));
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .hubLabel span {
@@ -287,10 +232,93 @@
   transition: filter 300ms ease-out;
 }
 
-.mobileNodeActive .mobileVisual {
+.mobileNode:hover .mobileVisual {
   filter: drop-shadow(
     0 0 4px color-mix(in srgb, currentColor 42%, transparent)
   );
+}
+
+@each $nodeId in loads, vitals, automation, releases {
+  .desktopLayout:has([data-impact-id="#{$nodeId}"]:hover) {
+    .stageRing[data-impact-id="#{$nodeId}"] {
+      filter: drop-shadow(
+        0 0 4px color-mix(in srgb, currentColor 42%, transparent)
+      );
+    }
+
+    .stageRing[data-impact-id="#{$nodeId}"] .radialBorder {
+      stroke-opacity: 0.96;
+    }
+
+    .circuitLayer [data-impact-id="#{$nodeId}"] {
+      .primaryTrace,
+      .pcbTrace,
+      .pcbVia,
+      .ringVia {
+        opacity: 0.92;
+        filter: drop-shadow(
+          0 0 3px color-mix(in srgb, currentColor 42%, transparent)
+        );
+      }
+    }
+
+    .hubVisual [data-impact-id="#{$nodeId}"] .chipCorner {
+      opacity: 0.52;
+      filter: drop-shadow(
+        0 0 1px color-mix(in srgb, currentColor 28%, transparent)
+      );
+    }
+  }
+}
+
+.desktopLayout:has([data-impact-hub-label]:hover) {
+  .stageRing {
+    filter: drop-shadow(
+      0 0 2px color-mix(in srgb, currentColor 25%, transparent)
+    );
+  }
+
+  .stageRing .radialBorder {
+    stroke-opacity: 0.9;
+  }
+
+  .primaryTrace,
+  .pcbTrace,
+  .pcbVia,
+  .ringVia {
+    opacity: 0.72;
+    filter: drop-shadow(
+      0 0 2px color-mix(in srgb, currentColor 25%, transparent)
+    );
+  }
+
+  .hubVisual {
+    filter: drop-shadow(0 0 2px rgba(203, 213, 225, 0.18));
+  }
+
+  .hubVisual .chipCorner {
+    opacity: 0.3;
+    filter: drop-shadow(
+      0 0 1px color-mix(in srgb, currentColor 18%, transparent)
+    );
+  }
+
+  [data-impact-stop="light"] {
+    stop-opacity: 0.45;
+  }
+
+  [data-impact-stop="dark"] {
+    stop-opacity: 0.16;
+  }
+
+  [data-impact-sheen] {
+    stroke-opacity: 0.85;
+  }
+
+  .hubLabel {
+    color: #f4f4f5;
+    filter: drop-shadow(0 0 1px rgba(226, 232, 240, 0.16));
+  }
 }
 
 @media (max-width: 1023px) {
@@ -360,12 +388,5 @@
   .pcbVia,
   .ringVia {
     transition: none;
-  }
-
-  .stageRingActive,
-  .stageRingHubActive,
-  .hubVisualActive,
-  .mobileNodeActive .mobileVisual {
-    transform: none;
   }
 }

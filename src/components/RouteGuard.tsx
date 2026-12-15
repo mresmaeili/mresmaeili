@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from '@/i18n/routing';
-import { routes, protectedRoutes } from '@/app/resources';
-import { Flex, Spinner, Input, Button, Heading } from '@/once-ui/components';
+import { protectedRoutes, routes } from '@/app/resources/config';
+import { Button } from '@/once-ui/components/Button';
+import { Flex } from '@/once-ui/components/Flex';
+import { Heading } from '@/once-ui/components/Heading';
+import { Input } from '@/once-ui/components/Input';
+import { Spinner } from '@/once-ui/components/Spinner';
 
 interface RouteGuardProps {
     children: React.ReactNode;

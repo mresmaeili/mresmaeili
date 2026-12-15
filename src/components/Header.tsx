@@ -3,16 +3,21 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 
-import { Flex, ToggleButton } from "@/once-ui/components";
+import { Flex } from "@/once-ui/components/Flex";
+import { ToggleButton } from "@/once-ui/components/ToggleButton";
 import styles from "@/components/Header.module.scss";
 
-import { routes, display } from "@/app/resources";
+import { display, i18n, routes } from "@/app/resources/config";
 
 import { getLocalePathname, routing } from "@/i18n/routing";
 import { Locale, usePathname, useRouter } from "@/i18n/routing";
-import { renderContent } from "@/app/resources";
-import { useTranslations } from "next-intl";
-import { i18n } from "@/app/resources/config";
+
+interface HeaderProps {
+  location: string;
+  homeLabel: string;
+  aboutLabel: string;
+  workLabel: string;
+}
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -57,7 +62,12 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({
 
 export default TimeDisplay;
 
-export const Header = () => {
+export const Header = ({
+  location,
+  homeLabel,
+  aboutLabel,
+  workLabel,
+}: HeaderProps) => {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const pathname = usePathname() ?? "";
@@ -73,9 +83,6 @@ export const Header = () => {
       router.replace(pathname, { locale: nextLocale });
     });
   }
-
-  const t = useTranslations();
-  const { person, home, about, blog, work, gallery } = renderContent(t);
 
   return (
     <Flex
@@ -93,7 +100,7 @@ export const Header = () => {
         alignItems="center"
         textVariant="body-default-s"
       >
-        {display.location && <Flex hide="s">{person.location}</Flex>}
+        {display.location && <Flex hide="s">{location}</Flex>}
       </Flex>
       <Flex fillWidth justifyContent="center">
         <Flex
@@ -115,7 +122,7 @@ export const Header = () => {
                 aria-label="Home"
               >
                 <Flex paddingX="2" hide="s">
-                  {home.label}
+                  {homeLabel}
                 </Flex>
               </ToggleButton>
             )}
@@ -128,7 +135,7 @@ export const Header = () => {
                 aria-label="About"
               >
                 <Flex paddingX="2" hide="s">
-                  {about.label}
+                  {aboutLabel}
                 </Flex>
               </ToggleButton>
             )}
@@ -141,7 +148,7 @@ export const Header = () => {
                 aria-label="Work"
               >
                 <Flex paddingX="2" hide="s">
-                  {work.label}
+                  {workLabel}
                 </Flex>
               </ToggleButton>
             )}
@@ -202,7 +209,7 @@ export const Header = () => {
             </Flex>
           )}
           <Flex hide="s">
-            {display.time && <TimeDisplay timeZone={person.location} />}
+            {display.time && <TimeDisplay timeZone={location} />}
           </Flex>
         </Flex>
       </Flex>

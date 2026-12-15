@@ -1,13 +1,14 @@
-import { renderContent } from "@/app/resources";
-import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components";
-import { useTranslations } from "next-intl";
-// import { person, social } from '@/app/resources'
+import { Flex } from "@/once-ui/components/Flex";
+import { IconButton } from "@/once-ui/components/IconButton";
+import { Text } from "@/once-ui/components/Text";
 
-export const Footer = () => {
+interface FooterProps {
+  personName: string;
+  social: Array<{ name: string; icon: string; link: string }>;
+}
+
+export const Footer = ({ personName, social }: FooterProps) => {
   const currentYear = 2026;
-
-  const t = useTranslations();
-  const { person, social } = renderContent(t);
 
   return (
     <Flex
@@ -27,7 +28,7 @@ export const Footer = () => {
       >
         <Text variant="body-default-s" onBackground="neutral-strong">
           <Text onBackground="neutral-weak">© {currentYear} /</Text>
-          <Text paddingX="4">{person.name}</Text>
+          <Text paddingX="4">{personName}</Text>
         </Text>
         <Flex gap="16">
           {social.map(

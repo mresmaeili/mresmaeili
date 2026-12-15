@@ -3,8 +3,11 @@ import "@/once-ui/tokens/index.scss";
 
 import classNames from 'classnames';
 
-import { Flex, Background } from '@/once-ui/components'
-import { Footer, Header, RouteGuard } from "@/components";
+import { Background } from "@/once-ui/components/Background";
+import { Flex } from "@/once-ui/components/Flex";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { RouteGuard } from "@/components/RouteGuard";
 import { baseURL, effects, style } from '@/app/resources'
 
 import { Inter } from 'next/font/google'
@@ -91,6 +94,8 @@ export default async function RootLayout({
 } : RootLayoutProps) {
 	const { locale } = await params;
 	setRequestLocale(locale);
+	const t = await getTranslations();
+	const { person, home, about, work, social } = renderContent(t);
 	const messages = await getMessages();
 	return (
 		<NextIntlClientProvider messages={messages}>
@@ -120,7 +125,11 @@ export default async function RootLayout({
 						fillWidth
 						minHeight="16">
 					</Flex>
-					<Header/>
+					<Header
+						location={person.location}
+						homeLabel={home.label}
+						aboutLabel={about.label}
+						workLabel={work.label}/>
 					<Flex
 						zIndex={0}
 						fillWidth paddingY="l" paddingX="l"
@@ -133,7 +142,7 @@ export default async function RootLayout({
 							</RouteGuard>
 						</Flex>
 					</Flex>
-					<Footer/>
+					<Footer personName={person.name} social={social}/>
 				</Flex>
 			</Flex>
 		</NextIntlClientProvider>

@@ -1,4 +1,6 @@
-import { Avatar, Button, RevealFx } from "@/once-ui/components";
+import { Avatar } from "@/once-ui/components/Avatar";
+import { Button } from "@/once-ui/components/Button";
+import { RevealFx } from "@/once-ui/components/RevealFx";
 import inlineCodeStyles from "@/once-ui/components/InlineCode.module.scss";
 import { baseURL, renderContent } from "@/app/resources";
 import { DeferredHomepageSections } from "@/components/DeferredHomepageSections";

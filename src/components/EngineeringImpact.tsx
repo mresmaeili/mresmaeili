@@ -1,13 +1,6 @@
-"use client";
-
-import { useState } from "react";
-
-import { Heading, Text, Flex } from "@/once-ui/components";
-
 import styles from "./EngineeringImpact.module.scss";
 
 type ImpactNodeId = "loads" | "vitals" | "automation" | "releases";
-type HoveredImpact = ImpactNodeId | "hub" | null;
 type Point = [number, number];
 
 interface ImpactNodeContent {
@@ -173,42 +166,26 @@ export function EngineeringImpact({
   title,
   subtitle,
 }: EngineeringImpactProps) {
-  const [hoveredNode, setHoveredNode] = useState<HoveredImpact>(null);
-
-  const isHighlighted = (id: ImpactNodeId) =>
-    hoveredNode === "hub" || hoveredNode === id;
-  const traceHighlightClass = (id: ImpactNodeId) =>
-    hoveredNode === id
-      ? styles.traceActive
-      : hoveredNode === "hub"
-        ? styles.traceHubActive
-        : "";
-
   return (
-    <Flex
-      as="section"
+    <section
       id="impact"
-      fillWidth
-      direction="column"
-      gap="m"
-      className={styles.section}
+      className={`flex g-m flex-column ${styles.section}`}
+      style={{ width: "100%" }}
     >
-      <Flex
-        direction="column"
-        gap="s"
-        className={styles.sectionIntro}
-      >
-        <Heading as="h2" variant="display-strong-s">
+      <div className={`flex g-s flex-column ${styles.sectionIntro}`}>
+        <h2
+          className="font-display-strong-s neutral-on-background-strong"
+          style={{ textWrap: "balance" }}
+        >
           {title}
-        </Heading>
-        <Text
-          wrap="balance"
-          onBackground="neutral-weak"
-          variant="body-default-l"
+        </h2>
+        <span
+          className="font-body-default-l neutral-on-background-weak"
+          style={{ textWrap: "balance" }}
         >
           {subtitle}
-        </Text>
-      </Flex>
+        </span>
+      </div>
 
       <div className={styles.desktopLayout}>
         <div className={`${styles.textColumn} ${styles.textColumnLeft}`}>
@@ -217,8 +194,6 @@ export function EngineeringImpact({
               <ImpactCopy
                 node={node}
                 align="right"
-                onMouseEnter={() => setHoveredNode(node.id)}
-                onMouseLeave={() => setHoveredNode(null)}
               />
             </div>
           ))}
@@ -252,12 +227,14 @@ export function EngineeringImpact({
                 <stop
                   offset="0%"
                   stopColor="#fff"
-                  stopOpacity={hoveredNode === "hub" ? ".45" : ".32"}
+                  data-impact-stop="light"
+                  stopOpacity=".32"
                 />
                 <stop
                   offset="100%"
                   stopColor="#fff"
-                  stopOpacity={hoveredNode === "hub" ? ".16" : ".1"}
+                  data-impact-stop="dark"
+                  stopOpacity=".1"
                 />
               </linearGradient>
               <linearGradient
@@ -364,7 +341,11 @@ export function EngineeringImpact({
             </defs>
 
             {impactNodes.map((node) => (
-              <g key={node.id} style={{ color: node.color }}>
+              <g
+                key={node.id}
+                data-impact-id={node.id}
+                style={{ color: node.color }}
+              >
                 <path
                   d={node.primaryPath}
                   fill="none"
@@ -372,7 +353,7 @@ export function EngineeringImpact({
                   strokeWidth="1.25"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`${styles.primaryTrace} ${traceHighlightClass(node.id)}`}
+                  className={styles.primaryTrace}
                 />
                 <path
                   d={node.secondaryPath}
@@ -381,14 +362,14 @@ export function EngineeringImpact({
                   strokeWidth="1.25"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`${styles.pcbTrace} ${traceHighlightClass(node.id)}`}
+                  className={styles.pcbTrace}
                 />
                 <circle
                   cx={node.primaryTerminal[0]}
                   cy={node.primaryTerminal[1]}
                   r="2.2"
                   fill="currentColor"
-                  className={`${styles.ringVia} ${traceHighlightClass(node.id)}`}
+                  className={styles.ringVia}
                 />
                 <circle
                   cx={node.secondaryTerminal[0]}
@@ -397,15 +378,13 @@ export function EngineeringImpact({
                   fill="#181c23"
                   stroke="currentColor"
                   strokeWidth="1.25"
-                  className={`${styles.pcbVia} ${traceHighlightClass(node.id)}`}
+                  className={styles.pcbVia}
                 />
               </g>
             ))}
 
             <g
-              className={`${styles.hubVisual} ${
-                hoveredNode === "hub" ? styles.hubVisualActive : ""
-              }`}
+              className={styles.hubVisual}
             >
               <polygon
                 points="190,168 270,168 282,180 282,260 270,272 190,272 178,260 178,180"
@@ -440,7 +419,8 @@ export function EngineeringImpact({
                 d="M 198 169 H 262"
                 fill="none"
                 stroke="url(#impactHubSheen)"
-                strokeOpacity={hoveredNode === "hub" ? ".85" : ".65"}
+                strokeOpacity=".65"
+                data-impact-sheen
                 strokeWidth="1"
                 strokeLinecap="round"
               />
@@ -479,46 +459,36 @@ export function EngineeringImpact({
                 <path d="M 173 190 H 174.5 M 173 202 H 174.5 M 173 214 H 174.5 M 173 226 H 174.5 M 173 238 H 174.5 M 173 250 H 174.5" />
                 <path d="M 287 190 H 285.5 M 287 202 H 285.5 M 287 214 H 285.5 M 287 226 H 285.5 M 287 238 H 285.5 M 287 250 H 285.5" />
               </g>
-              <g style={{ color: "#10b981" }}>
+              <g data-impact-id="loads" style={{ color: "#10b981" }}>
                 <path
                   d="M 178 180 L 190 168"
                   fill="none"
                   stroke="currentColor"
-                  className={`${styles.chipCorner} ${
-                    hoveredNode === "loads" ? styles.chipCornerActive : ""
-                  }`}
+                  className={styles.chipCorner}
                 />
               </g>
-              <g style={{ color: "#06b6d4" }}>
+              <g data-impact-id="vitals" style={{ color: "#06b6d4" }}>
                 <path
                   d="M 270 168 L 282 180"
                   fill="none"
                   stroke="currentColor"
-                  className={`${styles.chipCorner} ${
-                    hoveredNode === "vitals" ? styles.chipCornerActive : ""
-                  }`}
+                  className={styles.chipCorner}
                 />
               </g>
-              <g style={{ color: "#8b5cf6" }}>
+              <g data-impact-id="automation" style={{ color: "#8b5cf6" }}>
                 <path
                   d="M 178 260 L 190 272"
                   fill="none"
                   stroke="currentColor"
-                  className={`${styles.chipCorner} ${
-                    hoveredNode === "automation"
-                      ? styles.chipCornerActive
-                      : ""
-                  }`}
+                  className={styles.chipCorner}
                 />
               </g>
-              <g style={{ color: "#f59e0b" }}>
+              <g data-impact-id="releases" style={{ color: "#f59e0b" }}>
                 <path
                   d="M 270 272 L 282 260"
                   fill="none"
                   stroke="currentColor"
-                  className={`${styles.chipCorner} ${
-                    hoveredNode === "releases" ? styles.chipCornerActive : ""
-                  }`}
+                  className={styles.chipCorner}
                 />
               </g>
             </g>
@@ -527,33 +497,23 @@ export function EngineeringImpact({
           {impactNodes.map((node) => (
             <div
               key={node.id}
-              className={`${styles.stageRing} ${
-                hoveredNode === node.id
-                  ? styles.stageRingActive
-                  : hoveredNode === "hub"
-                    ? styles.stageRingHubActive
-                    : ""
-              }`}
+              className={styles.stageRing}
+              data-impact-id={node.id}
               style={{
                 left: node.center[0] - 76,
                 top: node.center[1] - 76,
                 color: node.color,
               }}
               aria-hidden="true"
-              onMouseEnter={() => setHoveredNode(node.id)}
-              onMouseLeave={() => setHoveredNode(null)}
             >
               <RadialVisual id={node.id} />
             </div>
           ))}
 
           <div
-            className={`${styles.hubLabel} ${
-              hoveredNode === "hub" ? styles.hubLabelActive : ""
-            }`}
+            className={styles.hubLabel}
+            data-impact-hub-label
             aria-label="Engineering Impact"
-            onMouseEnter={() => setHoveredNode("hub")}
-            onMouseLeave={() => setHoveredNode(null)}
           >
             <span>ENGINEERING</span>
             <span>IMPACT</span>
@@ -566,8 +526,6 @@ export function EngineeringImpact({
               <ImpactCopy
                 node={node}
                 align="left"
-                onMouseEnter={() => setHoveredNode(node.id)}
-                onMouseLeave={() => setHoveredNode(null)}
               />
             </div>
           ))}
@@ -576,14 +534,7 @@ export function EngineeringImpact({
 
       <div className={styles.mobileGrid}>
         {impactNodes.map((node) => (
-          <article
-            key={node.id}
-            className={`${styles.mobileNode} ${
-              isHighlighted(node.id) ? styles.mobileNodeActive : ""
-            }`}
-            onMouseEnter={() => setHoveredNode(node.id)}
-            onMouseLeave={() => setHoveredNode(null)}
-          >
+          <article key={node.id} className={styles.mobileNode}>
             <div className={styles.mobileVisual} style={{ color: node.color }}>
               <RadialVisual id={node.id} />
             </div>
@@ -591,44 +542,37 @@ export function EngineeringImpact({
           </article>
         ))}
       </div>
-    </Flex>
+    </section>
   );
 }
 
-function ImpactCopy({
-  node,
-  align,
-  onMouseEnter,
-  onMouseLeave,
-}: {
+function ImpactCopy({ node, align }: {
   node: ImpactNode;
   align: "left" | "right" | "center";
-  onMouseEnter?: () => void;
-  onMouseLeave?: () => void;
 }) {
   return (
     <div
       className={`${styles.copyBlock} ${styles[`copyBlock${align}`]}`}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+      data-impact-id={node.id}
     >
-      <Heading
-        as="h3"
-        variant="heading-strong-m"
-        className={styles.nodeTitle}
-        wrap="balance"
-        style={{ fontSize: "clamp(1rem, 1.3vw, 1.1rem)", whiteSpace: "nowrap" }}
+      <h3
+        className={`font-heading-strong-m neutral-on-background-strong ${styles.nodeTitle}`}
+        style={{
+          fontSize: "clamp(1rem, 1.3vw, 1.1rem)",
+          whiteSpace: "nowrap",
+          textWrap: "balance",
+        }}
       >
         {node.title}
-      </Heading>
-      <Text
-        wrap="balance"
-        onBackground="neutral-weak"
-        variant="body-default-s"
-        className={align === "center" ? styles.mobileDescription : undefined}
+      </h3>
+      <span
+        className={`font-body-default-s neutral-on-background-weak ${
+          align === "center" ? styles.mobileDescription : ""
+        }`}
+        style={{ textWrap: "balance" }}
       >
         {node.description}
-      </Text>
+      </span>
     </div>
   );
 }
