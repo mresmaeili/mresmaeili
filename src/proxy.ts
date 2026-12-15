@@ -7,7 +7,7 @@ export const config = {
   // Match only internationalized pathnames
   matcher: [
       '/',
-      '/((?!api|_next|_vercel|og(?:/|$)|.*\\..*).*)',
+      '/((?!api|_next|_vercel|og(?:/|$)|(?:llms\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.ico)$|.*\\..*).*)',
       '/(en|id)/:path*'
     ]
 };

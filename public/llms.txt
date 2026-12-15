@@ -1,0 +1,17 @@
+# Mostafa Esmaeili
+
+> Forward Deployed & Full-Stack Software Engineer with an M.Sc. in Computer Engineering. I build reliable, performant software with TypeScript, Node.js, Next.js, Redis, MongoDB, and Docker.
+
+## Core Pages
+
+- [Home](https://mostafa.is-a.dev/): Personal portfolio and overview of engineering work.
+- [About](https://mostafa.is-a.dev/about): Background, experience, education, and technical skills.
+- [Work](https://mostafa.is-a.dev/work): Selected software projects and case studies.
+
+## Case Studies & Repositories
+
+- [Scalable Social Media Platform Prototype](https://mostafa.is-a.dev/work/scalable-social-media-platform): M.Sc. research prototype using Node.js, MongoDB, Redis, and worker threads to improve throughput and read latency.
+- [Khalifa International Award Web App](https://mostafa.is-a.dev/work/multi-language-nextjs-14-web-app-khalifa-international-award): Multilingual Next.js and headless CMS web platforms built for two award websites.
+- [Telegram Automation Suite](https://mostafa.is-a.dev/work/telegram-ecommerce-service-automation-suite): Stateful Telegram workflows for onboarding, wallets, referrals, and administration.
+- [MERN Social Platform Prototype repository](https://github.com/mresmaeili/mern-social-platform-prototype): Public source repository for the scalable social media platform prototype.
+- [Telegraf Stateful Commerce Engine repository](https://github.com/mresmaeili/telegraf-stateful-commerce-engine): Public source repository for stateful Telegram commerce and service automation.
